@@ -417,7 +417,7 @@ try{if(sessionStorage.getItem('vrd-owner')==='1')S.admin=true}catch(e){}
 try{if(localStorage.getItem('vrd-sound')==='0')S.sound=false}catch(e){}
 function ov(id){var o={};[PUB.overrides[id],LOCAL[id],PENDING[id]].forEach(function(x){if(x)for(var k in x)o[k]=x[k]});return o}
 function nm(p){var o=ov(p.id);return o.name||p.name}
-function eff(p){var o=ov(p.id);return {now:o.price!=null?o.price:null,was:0,img:o.img||null,custom:o.price!=null}}
+function eff(p){var o=ov(p.id);return {now:null,was:0,img:o.img||null,custom:o.price!=null}}
 function priceTxt(e){return e.now!=null?money(e.now):'Precio a consultar'}
 function money(n){return 'RD$ '+Math.round(n).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -519,7 +519,7 @@ function shell(){
  '<button class="iconbtn ownerbtn" id="ownerBtn" aria-pressed="false" title="Acceso privado" aria-label="Acceso privado">'+I.lock+'</button>'+
  '<button class="iconbtn" id="cartBtn" title="Carrito">'+I.cart+'<span class="lbl">Carrito</span><span class="count" id="cartCount" hidden>0</span></button>'+
  '</div></header>'+
- '<div class="ownerbar" id="ownerbar" hidden><div class="wrap"><span>'+I.pen.replace('<svg','<svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2.2;vertical-align:-3px"')+' Modo edición: toca el lápiz de cualquier producto para cambiar foto y precio.</span><span class="sp" id="pendInfo"></span><button id="pubBtn" disabled>Publicar cambios</button><button class="ghost" id="discardBtn" hidden>Descartar</button><button class="ghost" id="exitOwner">Salir</button></div></div>'+
+ '<div class="ownerbar" id="ownerbar" hidden><div class="wrap"><span>'+I.pen.replace('<svg','<svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2.2;vertical-align:-3px"')+' Modo edición: toca el lápiz de cualquier producto para cambiar foto y nombre.</span><span class="sp" id="pendInfo"></span><button id="pubBtn" disabled>Publicar cambios</button><button class="ghost" id="discardBtn" hidden>Descartar</button><button class="ghost" id="exitOwner">Salir</button></div></div>'+
  '<main>'+heroHTML()+
  '<div class="floor"><section class="wrap doors" aria-label="Departamentos"><button class="door g" data-dept="g" aria-pressed="false"><strong>Niñas</strong><span id="cg"></span>'+I.girl+'</button><button class="door b" data-dept="b" aria-pressed="false"><strong>Niños</strong><span id="cb"></span>'+I.boy+'</button></section>'+
  '<div class="ages" id="agesBar"><div class="wrap" role="group" aria-label="Filtrar por sección"><span class="lab">Sección</span>'+
@@ -534,7 +534,7 @@ function shell(){
  '<div class="scrim" id="scrim"></div>'+
  '<aside class="drawer" id="cart" aria-label="Carrito"><div class="dhead"><h2 id="cartTitle">Tu carrito</h2><button class="iconbtn" data-close aria-label="Cerrar">✕</button></div><div class="dbody" id="cartBody"></div><div class="dfoot" id="cartFoot"></div></aside>'+
  '<div class="modal" id="quick" role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>'+
- '<div class="modal sm" id="owner" role="dialog" aria-modal="true" aria-label="Acceso privado"><button class="iconbtn close" data-close aria-label="Cerrar">✕</button><form class="mbody form" id="ownerForm"><h2>Acceso privado</h2><p class="note" style="font-size:14px">Escribe la clave para cambiar fotos y precios de los productos.</p><label for="pw">Clave<input id="pw" type="password" autocomplete="off" inputmode="text"></label><p class="err" id="pwErr"></p><button class="btn sun" type="submit">Entrar</button></form></div>'+
+ '<div class="modal sm" id="owner" role="dialog" aria-modal="true" aria-label="Acceso privado"><button class="iconbtn close" data-close aria-label="Cerrar">✕</button><form class="mbody form" id="ownerForm"><h2>Acceso privado</h2><p class="note" style="font-size:14px">Escribe la clave para cambiar fotos y nombres de los productos.</p><label for="pw">Clave<input id="pw" type="password" autocomplete="off" inputmode="text"></label><p class="err" id="pwErr"></p><button class="btn sun" type="submit">Entrar</button></form></div>'+
  '<div class="modal" id="editor" role="dialog" aria-modal="true" aria-label="Editar producto"></div>'+
  '<a class="wa" href="'+waLink('Hola, quiero hacer un pedido en Vestuario RD Kids.')+'" target="_blank" rel="noopener" aria-label="Pedidos por WhatsApp '+WAT+'">'+I.chat+'<span>'+WAT+'</span></a>'+
  '<div class="toast" id="toast" role="status"></div>';
@@ -554,8 +554,8 @@ function card(p){var e=eff(p);
  return '<article class="card" style="--c:'+p.color+';--dc:var(--'+(p.d==='b'?'boy':'girl')+')" data-id="'+p.id+'">'+
  '<button class="tile" data-open="'+p.id+'" aria-label="Ver '+esc(nm(p))+'">'+visual(p)+'<span class="badges"><span></span><span>'+(S.admin&&e.img?'<span class="badge photo">Foto propia</span>':'')+'</span></span></button>'+
  '<div class="info"><p class="meta">'+CATS[p.cat].name+' · <span class="mono">'+esc(p.code)+'</span></p><h4 class="pname">'+esc(nm(p))+'</h4>'+
- '<div class="price">'+(e.now!=null?'<b>'+money(e.now)+'</b>':'<b class="ask">Precio a consultar</b>')+'</div>'+
- '<div class="actions"><button class="add" data-add="'+p.id+'" aria-label="Agregar '+esc(nm(p))+' al carrito">'+I.plus+'Agregar</button><button class="edit" data-edit="'+p.id+'" aria-label="Editar foto y precio de '+esc(nm(p))+'">'+I.pen+'</button></div></div></article>'}
+ '<div class="price">'+(e.now!=null?'<b>'+money(e.now)+'</b>':'<b class="ask">Consultar precio</b>')+'</div>'+
+ '<div class="actions"><button class="add" data-add="'+p.id+'" aria-label="Agregar '+esc(nm(p))+' al carrito">'+I.plus+'Agregar</button><button class="edit" data-edit="'+p.id+'" aria-label="Editar foto y nombre de '+esc(nm(p))+'">'+I.pen+'</button></div></div></article>'}
 function render(){
  var out='';
  if(S.q){var res=P.filter(match);
@@ -659,11 +659,10 @@ function renderCart(){var body=$('#cartBody'),foot=$('#cartFoot');
  if(!S.cart.length){body.innerHTML='<div style="text-align:center;padding:40px 0;display:grid;gap:10px;justify-items:center">'+I.cartArt.replace('<svg','<svg width="90" height="80"')+'<p style="margin:0;font-weight:800">Tu carrito está vacío</p><p class="note" style="font-size:14px">Recorre la tienda y agrega lo que te guste.</p></div>';foot.innerHTML='';return}
  var sub=0,ask=0;
  body.innerHTML=S.cart.map(function(l,i){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;else ask+=l.q;
-  return '<div class="line"><div class="th" style="--c:'+p.color+'">'+visual(p)+'</div><div style="min-width:0"><p>'+esc(nm(p))+'</p><small>'+CATS[p.cat].name+' · <span class="mono">'+esc(p.code)+'</span></small><div class="qty"><button data-q="'+i+'" data-dq="-1" aria-label="Quitar uno">−</button><span class="mono">'+l.q+'</span><button data-q="'+i+'" data-dq="1" aria-label="Agregar uno">+</button></div></div><b class="mono">'+(e.now!=null?money(e.now*l.q):'A consultar')+'</b></div>'}).join('');
- var html=(sub?'<div class="sum total"><span>Subtotal</span><span>'+money(sub)+'</span></div>':'')+
-  (ask?'<p class="note">'+ask+' artículo'+(ask>1?'s':'')+' con precio a consultar: te lo confirmamos por WhatsApp.</p>':'');
- if(!ckMode)html+='<button class="btn" id="ckBtn">Hacer pedido</button>';
- else html+='<form class="form" id="ckForm"><label for="nm">Nombre de la mamá o tutor<input id="nm" required autocomplete="name"></label><label for="tel">Teléfono o WhatsApp<input id="tel" required inputmode="tel" placeholder="809-555-0123"></label><button class="btn" type="submit">Enviar pedido</button></form>';
+  return '<div class="line"><div class="th" style="--c:'+p.color+'">'+visual(p)+'</div><div style="min-width:0"><p>'+esc(nm(p))+'</p><small>'+CATS[p.cat].name+' · <span class="mono">'+esc(p.code)+'</span></small><div class="qty"><button data-q="'+i+'" data-dq="-1" aria-label="Quitar uno">−</button><span class="mono">'+l.q+'</span><button data-q="'+i+'" data-dq="1" aria-label="Agregar uno">+</button></div></div></div>'}).join('');
+ var html='<p class="note">Te confirmamos precio y disponibilidad de cada artículo por WhatsApp.</p>';
+ if(!ckMode)html+='<button class="btn" id="ckBtn">Consultar precio y disponibilidad</button>';
+ else html+='<form class="form" id="ckForm"><label for="nm">Nombre de la mamá o tutor<input id="nm" required autocomplete="name"></label><label for="tel">Teléfono o WhatsApp<input id="tel" required inputmode="tel" placeholder="809-555-0123"></label><button class="btn" type="submit">Enviar consulta por WhatsApp</button></form>';
  foot.innerHTML=html;
 }
 function openCart(){ckMode=false;renderCart();openPanel('#cart');sfx('pop')}
@@ -678,10 +677,10 @@ var tt=null;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add(
 function quick(id){var p=BY[id],e=eff(p);
  $('#quick').innerHTML='<button class="iconbtn close" data-close aria-label="Cerrar">✕</button><div class="qv"><div class="tile" style="--c:'+p.color+'">'+visual(p)+'</div><div class="body"><span class="eyebrow" style="color:var(--brass)">'+CATS[p.cat].name+' · Vestuario RD Kids</span><h2 class="pname">'+esc(nm(p))+'</h2>'+
  '<p class="meta mono">Ref. '+esc(p.code)+'</p>'+
- '<div class="price">'+(e.now!=null?'<b style="font-size:22px">'+money(e.now)+'</b>':'<b class="ask" style="font-size:18px">Precio a consultar</b>')+'</div>'+
+ '<div class="price">'+(e.now!=null?'<b style="font-size:22px">'+money(e.now)+'</b>':'<b class="ask" style="font-size:18px">Consultar precio</b>')+'</div>'+
  '<button class="btn" id="qvAdd">Agregar al carrito</button>'+
  '<a class="btn ghost" style="display:grid;place-items:center;text-decoration:none" href="'+esc(waLink('Hola, quiero información del artículo '+p.code+': '+nm(p)))+'" target="_blank" rel="noopener">Consultar por WhatsApp</a>'+
- (S.admin?'<button class="btn sun" id="qvEdit">Cambiar foto y precio</button>':'')+'</div></div>';
+ (S.admin?'<button class="btn sun" id="qvEdit">Cambiar foto y nombre</button>':'')+'</div></div>';
  openPanel('#quick');sfx('pop');
  $('#qvAdd').onclick=function(){burstAt(null,$('#qvAdd'));addToCart(id,null,$('#quick .tile'));closePanel()};
  if(S.admin)$('#qvEdit').onclick=function(){editor(id)};
@@ -699,9 +698,9 @@ function updPending(){var n=Object.keys(PENDING).length;$('#pendInfo').textConte
 var draft=null;
 function editor(id){var p=BY[id],e=eff(p);draft={id:id,blob:null,url:null,remove:false};
  $('#editor').innerHTML='<button class="iconbtn close" data-close aria-label="Cerrar">✕</button><form class="mbody form" id="edForm"><span class="eyebrow" style="color:var(--muted)">'+CATS[p.cat].name+' · '+esc(p.code)+'</span><h2 class="pname">'+esc(nm(p))+'</h2>'+
- '<label class="drop" id="drop" for="photo">'+I.cam+'<b>Tomar foto o elegir de la galería</b><span class="note">Cambia la foto, el nombre o el precio. La foto se recorta cuadrada, se ajusta en brillo y color y se guarda a 1600 × 1600 px.</span><input id="photo" type="file" accept="image/*" capture="environment" hidden></label>'+
+ '<label class="drop" id="drop" for="photo">'+I.cam+'<b>Tomar foto o elegir de la galería</b><span class="note">Cambia la foto o el nombre. La foto se recorta cuadrada, se ajusta en brillo y color y se guarda a 1600 × 1600 px.</span><input id="photo" type="file" accept="image/*" capture="environment" hidden></label>'+
  '<div class="compare"><figure><div class="tile" style="--c:'+p.color+'">'+visual(p)+'</div><figcaption>Actual</figcaption></figure><figure><div class="tile" id="newTile" style="--c:'+p.color+'">'+visual(p)+'</div><figcaption id="newCap">Nueva</figcaption></figure></div>'+
- '<label for="pname">Nombre del producto<input id="pname" maxlength="90" autocomplete="off" value="'+esc(nm(p))+'"></label><div class="two"><label for="price">Precio (RD$, opcional)<input id="price" type="number" min="0" step="10" inputmode="numeric" placeholder="A consultar" value="'+(e.now!=null?e.now:'')+'"></label><label>&nbsp;<button type="button" class="btn ghost" id="rmPhoto"'+(e.img?'':' disabled')+'>Quitar foto</button></label></div>'+
+ '<label for="pname">Nombre del producto<input id="pname" maxlength="90" autocomplete="off" value="'+esc(nm(p))+'"></label><div class="two"><label>&nbsp;<button type="button" class="btn ghost" id="rmPhoto"'+(e.img?'':' disabled')+'>Quitar foto</button></label></div>'+
  '<p class="err" id="edErr"></p><button class="btn sun" type="submit" id="edSave">Guardar cambio</button><p class="note">Los cambios quedan listos para publicar desde la barra amarilla; así se publican varios juntos.</p></form>';
  openPanel('#editor');
  var inp=$('#photo'),drop=$('#drop');
@@ -724,8 +723,7 @@ function processPhoto(file){var err=$('#edErr');err.textContent='';$('#newCap').
    $('#newTile').innerHTML='<img src="'+URL.createObjectURL(b)+'" alt="Foto nueva">';$('#newCap').textContent='Nueva · '+N+' × '+N+' px';sfx('pop')},'image/jpeg',.88)};
  img.onerror=function(){err.textContent='Este archivo no es una imagen que el navegador pueda abrir. Usa JPG o PNG.';$('#newCap').textContent='Nueva';sfx('error')};
  img.src=url}
-function saveEdit(){var id=draft.id,err=$('#edErr'),pv=$('#price').value.trim(),price=pv===''?null:Math.round(+pv);
- if(price!==null&&!(price>0)){err.textContent='Escribe un precio válido, por ejemplo 1290, o déjalo vacío para “a consultar”.';sfx('error');return}
+function saveEdit(){var id=draft.id,err=$('#edErr'),price=null;
  var nmv=$('#pname').value.trim().replace(/\s+/g,' ');if(!nmv){err.textContent='Escribe el nombre del producto.';sfx('error');return}
  var btn=$('#edSave');btn.disabled=true;
  var chg={price:price};if(nmv!==BY[id].name)chg.name=nmv;else if(ov(id).name)chg.name=null;
@@ -796,8 +794,8 @@ document.addEventListener('click',function(ev){var t=ev.target;
  if(t.closest('#ckBtn')){ckMode=true;renderCart();sfx('pop');setTimeout(function(){$('#nm')&&$('#nm').focus()},50);return}
 });
 document.addEventListener('submit',function(ev){if(ev.target.id!=='ckForm')return;ev.preventDefault();
- var code='VRD-'+Math.floor(1000+Math.random()*9000),sub=0,lines=S.cart.map(function(l){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;return '• '+l.q+' × '+nm(p)+' ('+p.code+') — '+(e.now!=null?money(e.now*l.q):'precio a consultar')});
- var msg='Hola, soy '+$('#nm').value.trim()+'. Quiero hacer el pedido '+code+' en Vestuario RD Kids:\n'+lines.join('\n')+(sub?'\nSubtotal con precio: '+money(sub):'')+'\nTeléfono: '+$('#tel').value.trim();
+ var code='VRD-'+Math.floor(1000+Math.random()*9000),sub=0,lines=S.cart.map(function(l){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;return '• '+l.q+' × '+nm(p)+' ('+p.code+')'});
+ var msg='Hola, soy '+$('#nm').value.trim()+'. Quiero consultar precio y disponibilidad del pedido '+code+' en Vestuario RD Kids:\n'+lines.join('\n')+'\nTeléfono: '+$('#tel').value.trim();
  S.cart=[];saveCart();updCount();ckMode=false;
  $('#cartBody').innerHTML='<div style="text-align:center;padding:30px 0;display:grid;gap:12px;justify-items:center">'+I.cartArt.replace('<svg','<svg width="90" height="80"')+'<p style="margin:0;font-family:var(--f-display);font-size:24px">¡Gracias por tu pedido!</p><p class="note" style="font-size:14px">Pedido <b class="mono">'+code+'</b> listo. Envíalo por WhatsApp para confirmar precios y disponibilidad con la tienda en '+PLACE+'.</p><a class="btn" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#1FAF5A;color:#fff" href="'+esc(waLink(msg))+'" target="_blank" rel="noopener">'+I.chat.replace('<svg','<svg width="20" height="20" style="fill:none;stroke:#fff;stroke-width:2"')+'Enviar pedido por WhatsApp</a><p class="note">Número: <b class="mono" style="user-select:all">'+WAT+'</b></p></div>';$('#cartFoot').innerHTML='';sfx('done')});
 $('#cartBtn').onclick=openCart;$('#cartBtn2').onclick=openCart;

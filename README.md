@@ -29,16 +29,16 @@ Sitio estático: no requiere servidor, base de datos ni proceso de compilación.
 - Foto de la tienda como fondo permanente, con movimiento suave; paneles y menús de vidrio transparente.
 - Vitrina de portada con tres ventanas (Niñas, Bebé, Niños), cada una con 5 productos reales que rotan.
 - Catálogo de 528 artículos en 17 secciones, con filtro por sección, por niña / niño y búsqueda por nombre o código `VR-`.
-- Cada artículo muestra su nombre y código; el precio es "a consultar" hasta que la dueña lo defina.
-- Carrito y pedido directo por WhatsApp (sin cobro de envío ni pasarela de pago).
+- Cada artículo muestra su nombre y código. **No se publican precios**: la dueña los indica por WhatsApp según su criterio.
+- Carrito que envía por WhatsApp la consulta de precio y disponibilidad (sin envíos ni pasarela de pago).
 - Música de fondo: una bachata suave sintetizada; efectos de sonido opcionales.
 - Recorrido guiado por todas las secciones.
 - Modo claro y oscuro automático; diseño adaptado a celular.
 
-## Actualizar precios, nombres y fotos (modo dueña)
+## Actualizar nombres y fotos (modo dueña)
 
 1. Abrir la tienda publicada y tocar el candado del menú superior.
-2. Ingresar la clave, tocar el lápiz de un producto y cambiar precio, nombre o foto
+2. Ingresar la clave, tocar el lápiz de un producto y cambiar nombre o foto
    (la foto puede tomarse con la cámara del celular; se recorta y ajusta automáticamente).
 3. Tocar **Publicar cambios**: se descarga un `index.html` nuevo con los cambios incluidos.
 4. Subir ese `index.html` al repositorio (**Add file → Upload files**), reemplazando el anterior.
