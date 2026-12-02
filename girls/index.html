@@ -7,6 +7,8 @@
 <meta name="description" content="Moda para mujer en San Cristóbal, República Dominicana. Ofertas de temporada, tendencias y pedidos por WhatsApp.">
 <meta name="theme-color" content="#211a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8475d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' fill='%23faf5ef' text-anchor='middle' font-style='italic'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,6 +51,14 @@ a{color:inherit}
 .ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .2s,transform .2s var(--ease);position:relative}
 .ib:hover{background:var(--sand)} .ib:active{transform:scale(.92)}
 .ib svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lock .shk-o{display:none}
+body.owner .lock .shk-c{display:none}
+body.owner .lock .shk-o{display:inline}
+body.owner .lock{background:var(--blush);color:var(--rose)}
+.lock .lk-dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#7bd389;box-shadow:0 0 0 3px var(--cream);transform:scale(0);transition:transform .3s var(--ease)}
+body.owner .lock .lk-dot{transform:scale(1)}
+.lock.turn svg{animation:turn .45s var(--ease)}
+@keyframes turn{40%{transform:rotate(-14deg) scale(1.12)}}
 .badge{position:absolute;top:3px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--rose);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
 .badge.on{transform:scale(1)}
 .bump{animation:bump .5s var(--ease)}
@@ -163,7 +173,7 @@ body.owner .edit{display:flex}
 .soon{aspect-ratio:4/5;border-radius:var(--r);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:22px;color:var(--ink-2);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--sand) 50%,transparent) 14px 15px)}
 .soon b{display:block;font-family:var(--f-d);font-size:22px;color:var(--ink);font-weight:400;margin:8px 0 4px}
 .soon .ic{font-size:34px}
-.soon button{margin-top:12px;display:none}
+.soon button{margin-top:12px;display:none;white-space:nowrap}
 body.owner .soon button{display:inline-flex}
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--ink-2)}
 
@@ -278,7 +288,8 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   .modal{top:auto;bottom:0;left:0;width:100%!important;max-height:94dvh;border-radius:26px 26px 0 0;transform:translateY(100%)}
   .modal.on{transform:none}
   .shake{animation:none}
-  .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .soon{padding:12px}.soon b{font-size:18px}.soon .btn-s{padding:0 12px;font-size:13px;max-width:100%}
   .meta h3{font-size:14.5px}
   .sec{padding:56px 0}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);height:var(--tab)}
@@ -286,7 +297,9 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   .tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .tabbar .on{color:var(--rose)}
   .tabbar .badge{top:6px;right:calc(50% - 22px)}
-  .ownerbar{top:auto;bottom:calc(var(--tab) + 10px);transform:translate(-50%,200%)}
+  .ownerbar{top:auto;left:8px;right:8px;bottom:calc(var(--tab) + 8px);max-width:none;transform:translateY(16px)}
+  body.owner .ownerbar{transform:none}
+  body.owner .toast{bottom:calc(var(--tab) + 76px)}
   .toast{bottom:calc(var(--tab) + 70px)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card,.reveal{opacity:1;transform:none}}
@@ -306,17 +319,18 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <div class="tools">
       <button class="ib hide-m" id="bSearch" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button class="ib" id="bSound" aria-label="Activar o silenciar sonidos"><svg viewBox="0 0 24 24" id="icoSnd"></svg></button>
-      <button class="ib" id="bLock" aria-label="Modo dueña"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      <button class="ib lock" id="bLock" aria-label="Candado cerrado: abrir modo dueña" title="Modo dueña"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shk-c" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="shk-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/><circle cx="12" cy="16" r="1.3" style="fill:currentColor;stroke:none"/></svg><span class="lk-dot"></span></button>
       <button class="ib hide-m" id="bBag" aria-label="Abrir bolsa"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" data-count>0</span></button>
     </div>
   </div>
 </header>
 
 <div class="ownerbar" role="toolbar" aria-label="Herramientas de la dueña">
-  <span class="dot"></span><span>Modo dueña</span>
+  <span class="dot"></span><span style="white-space:nowrap">Modo dueña</span>
   <button class="btn ob-w" id="obAdd">+ Agregar producto</button>
   <button class="btn ob-g" id="obSet">Portada y temporada</button>
-  <button class="btn ob-g" id="obOut">Salir</button>
+  <button class="btn ob-g" id="obInst" hidden>Instalar en el celular</button>
+  <button class="btn ob-g" id="obOut">Cerrar candado</button>
 </div>
 
 <main>
@@ -457,7 +471,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   <form class="form" id="fLogin">
     <span class="eyebrow">Solo la dueña</span>
     <h3>Modo dueña</h3>
-    <p class="sub" style="margin:0">Ingresa la clave para subir fotos desde el celular y cambiar productos y precios.</p>
+    <p class="sub" style="margin:0" id="loginMsg">Ingresa la clave para subir fotos desde el celular y cambiar productos y precios. El candado queda abierto en este celular hasta que lo vuelvas a tocar.</p>
     <div class="fld"><label for="key">Clave</label><input id="key" type="password" autocomplete="current-password" required></div>
     <div class="err" id="loginErr"></div>
     <button class="btn btn-p" type="submit" id="loginBtn">Entrar</button>
@@ -472,11 +486,12 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <div class="prev" id="edPrev"><span>Sin foto todavía.<br>Toma una con la cámara.</span></div>
       <div class="ph-btns">
         <label class="btn btn-p"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Cámara<input type="file" accept="image/*" capture="environment" hidden data-photo></label>
-        <label class="btn btn-g">Galería<input type="file" accept="image/*" hidden data-photo></label>
+        <label class="btn btn-g">Galería<input type="file" accept="image/*" multiple hidden data-photo></label>
       </div>
       <div class="rng" id="edFocusW" hidden><span>Encuadre vertical</span><input type="range" id="edFocus" min="0" max="100" value="50"></div>
       <label class="ck" id="edEnhW" hidden><input type="checkbox" id="edEnh" checked>Mejora automática (luz, color y nitidez)</label>
       <div class="qual" id="edQual"></div>
+      <p class="qual" style="text-align:left;line-height:1.45"><b>¿La foto llegó por WhatsApp?</b> Desde el chat, toca la foto → Compartir → <b>RD Girls</b> (con la tienda instalada). También puedes guardarla y elegirla en <b>Galería</b>; ahí puedes marcar varias a la vez.</p>
     </div>
     <form class="form" id="fEdit">
       <h3 id="edTitle">Nuevo producto</h3>
@@ -553,7 +568,7 @@ function autoSeason(){var m=new Date().getMonth();
   if(m===11||m===0)return 'Navidad';if(m===1)return 'San Valentín';if(m===2||m===3)return 'Primavera';if(m===4)return 'Día de las Madres';
   if(m>=5&&m<=7)return 'Verano';if(m===8||m===9)return 'Otoño';return 'Black Friday';}
 
-var S={products:[],settings:{},sec:'all',q:'',sort:'new',bag:store.get('vrg_bag',[]),snd:store.get('vrg_snd',true),key:sess.get('vrg_key')};
+var S={products:[],settings:{},sec:'all',q:'',sort:'new',bag:store.get('vrg_bag',[]),snd:store.get('vrg_snd',true),key:store.get('vrg_key',null)};
 
 /* ---------- Sonido (Web Audio, sin archivos) ---------- */
 var AC=null;
@@ -697,15 +712,23 @@ function load(fresh){return fetch('/api/products'+(fresh?'?t='+Date.now():''),{c
 /* ---------- Modo dueña ---------- */
 function api(path,opt){opt=opt||{};opt.headers=Object.assign({'x-owner-key':S.key||''},opt.headers||{});
  return fetch(path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===401){logout();throw new Error('La clave ya no es válida')}if(!r.ok||j.ok===false)throw new Error(j.error||('Error '+r.status));return j})})}
-function setOwner(on){document.body.classList.toggle('owner',on);renderAll()}
-function logout(){S.key=null;sess.set('vrg_key',null);setOwner(false)}
-$('#bLock').onclick=function(){if(document.body.classList.contains('owner')){toast('Ya estás en modo dueña');return}$('#loginErr').textContent='';$('#key').value='';open($('#mLogin'));setTimeout(function(){$('#key').focus()},300)};
+function setOwner(on){document.body.classList.toggle('owner',on);var l=$('#bLock');l.setAttribute('aria-label',on?'Candado abierto: tocar para cerrar modo dueña':'Candado cerrado: abrir modo dueña');renderAll()}
+function logout(){S.key=null;store.set('vrg_key',null);setOwner(false)}
+function lockAnim(){var l=$('#bLock');l.classList.remove('turn');void l.offsetWidth;l.classList.add('turn')}
+function askKey(msg){$('#loginErr').textContent='';$('#key').value='';$('#loginMsg').textContent=msg||'Ingresa la clave para subir fotos desde el celular y cambiar productos y precios. El candado queda abierto en este celular hasta que lo vuelvas a tocar.';open($('#mLogin'));setTimeout(function(){$('#key').focus()},300)}
+function lockClose(){logout();lockAnim();sfx.close();toast('Candado cerrado')}
+$('#bLock').onclick=function(){if(document.body.classList.contains('owner')){lockClose();return}askKey()};
 $('#fLogin').onsubmit=function(e){e.preventDefault();var k=$('#key').value,b=$('#loginBtn');b.disabled=true;b.textContent='Verificando…';
  fetch('/api/login',{method:'POST',headers:{'x-owner-key':k}}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){
-  if(!x.ok)throw 0;S.key=k;sess.set('vrg_key',k);close(true);setOwner(true);load(true);sfx.ok();toast('Bienvenida. Ya puedes subir fotos desde el celular.');
+  if(!x.ok)throw 0;S.key=k;store.set('vrg_key',k);close(true);setOwner(true);lockAnim();load(true);sfx.ok();toast('Candado abierto. Ya puedes subir fotos.');
+  if(PENDING.length){var pf=PENDING;PENDING=[];setTimeout(function(){startQueue(pf,'vestidos',false)},450)}
   if(x.j.blob===false)toast('Atención: falta conectar el almacenamiento de fotos en Vercel.')
  }).catch(function(){$('#loginErr').textContent='Clave incorrecta. Intenta de nuevo.';sfx.err();var m=$('#mLogin');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}).then(function(){b.disabled=false;b.textContent='Entrar'})};
-$('#obOut').onclick=function(){logout();toast('Saliste del modo dueña')};
+$('#obOut').onclick=lockClose;
+var dip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;$('#obInst').hidden=false});
+var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone&&/iphone|ipad/i.test(navigator.userAgent))$('#obInst').hidden=false;
+$('#obInst').onclick=function(){if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;$('#obInst').hidden=true})}else toast('En iPhone: botón Compartir → Agregar a inicio')};
 $('#obAdd').onclick=function(){openEditor(null,S.sec!=='all'?S.sec:'vestidos')};
 $('#obSet').onclick=openSettings;
 
@@ -744,7 +767,7 @@ function setProg(el,p){el.style.display=p==null?'none':'block';$('i',el).style.w
 /* ---------- Editor ---------- */
 var E={p:null,src:null,dirty:false,file:false};
 $('#eSec').innerHTML=SECTIONS.map(function(s){return '<option value="'+s.id+'">'+s.n+'</option>'}).join('');
-function openEditor(p,sec){E={p:p,src:null,dirty:false};$('#edErr').textContent='';setProg($('#edProg'),null);
+function openEditor(p,sec,keepQ){if(!keepQ){Q=[];qTotal=0;qPos=0}E={p:p,src:null,dirty:false};$('#edErr').textContent='';setProg($('#edProg'),null);
  $('#edTitle').textContent=p?'Editar producto':'Nuevo producto';$('#edDel').hidden=!p;
  $('#eName').value=p?p.name:'';$('#ePrice').value=p&&p.price?p.price:'';$('#eOld').value=p&&p.old?p.old:'';$('#eSec').value=p?p.sec:(sec||'vestidos');
  $('#eSizes').value=p?p.sizes||'':'S, M, L';$('#eColors').value=p?p.colors||'':'';$('#eDesc').value=p?p.desc||'':'';
@@ -755,10 +778,14 @@ function openEditor(p,sec){E={p:p,src:null,dirty:false};$('#edErr').textContent=
 var pvT;function preview(){if(!E.src)return;var pv=$('#edPrev');clearTimeout(pvT);pv.classList.add('busy');
  pvT=setTimeout(function(){var c=render(E.src,{ratio:.8,h:900,focus:$('#edFocus').value/100,enhance:$('#edEnh').checked,sharpen:.3});
   c.toBlob(function(b){var u=URL.createObjectURL(b);pv.innerHTML='<img src="'+u+'" alt="Vista previa">';pv.classList.remove('busy')},'image/jpeg',.85)},60)}
-$$('[data-photo]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;$('#edPrev').classList.add('busy');
- loadBitmap(f).then(function(b){E.src=b;E.dirty=true;$('#edFocusW').hidden=false;$('#edEnhW').hidden=false;
+var Q=[],qTotal=0,qPos=0,PENDING=[];
+function setQTitle(){if(qTotal>1)$('#edTitle').textContent=(E.p?'Editar producto':'Nuevo producto')+' · foto '+qPos+' de '+qTotal}
+function startQueue(fs,sec,inEditor){Q=fs.slice(1);qTotal=fs.length;qPos=1;if(!inEditor)openEditor(null,sec,true);setQTitle();loadPhoto(fs[0])}
+$$('[data-photo]').forEach(function(inp){inp.onchange=function(){var fs=Array.prototype.slice.call(inp.files||[]);inp.value='';if(!fs.length)return;startQueue(fs,$('#eSec').value,true)}});
+function loadPhoto(f){$('#edPrev').classList.add('busy');
+ return loadBitmap(f).then(function(b){E.src=b;E.dirty=true;$('#edFocusW').hidden=false;$('#edEnhW').hidden=false;
   var outH=Math.min(2400,Math.round(Math.min(b.height,b.width/.8)));$('#edQual').textContent='Foto original '+b.width+'×'+b.height+' px → publicada en '+Math.round(outH*.8)+'×'+outH+' px';preview()})
- .catch(function(e){$('#edPrev').classList.remove('busy');$('#edErr').textContent=e.message||'No se pudo leer la foto'})}});
+ .catch(function(e){$('#edPrev').classList.remove('busy');$('#edErr').textContent=e.message||'No se pudo leer la foto'})}
 $('#edFocus').oninput=preview;$('#edEnh').onchange=preview;
 
 function persist(){return api('/api/products',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({products:S.products,settings:S.settings})})}
@@ -774,7 +801,9 @@ $('#fEdit').onsubmit=function(e){e.preventDefault();var btn=$('#edSave'),pg=$('#
  var step=E.dirty?makeVersions(E.src,{ratio:.8,focus:$('#edFocus').value/100,enhance:$('#edEnh').checked}).then(function(v){setProg(pg,30);
    return upload(v.full,'full').then(function(fu){setProg(pg,70);return upload(v.thumb,'thumb').then(function(tu){old=[p.full,p.thumb];p.full=fu;p.thumb=tu;p.w=v.w;p.h=v.h})})}):Promise.resolve();
  step.then(function(){setProg(pg,85);var i=S.products.findIndex(function(x){return x.id===p.id});if(i>-1)S.products[i]=p;else S.products.unshift(p);return persist()})
- .then(function(){setProg(pg,100);cleanup(old);sfx.ok();toast('Publicado: '+p.name);close(true);renderAll()})
+ .then(function(){setProg(pg,100);cleanup(old);sfx.ok();close(true);renderAll();
+   if(Q.length){qPos++;var nf=Q.shift();toast('Publicado: '+p.name+'. Sigue la foto '+qPos+' de '+qTotal);setTimeout(function(){openEditor(null,p.sec,true);setQTitle();loadPhoto(nf)},450)}
+   else{toast('Publicado: '+p.name);Q=[];qTotal=0}})
  .catch(function(err){$('#edErr').textContent=err.message||'No se pudo publicar';sfx.err();load(true)})
  .then(function(){btn.disabled=false;btn.textContent='Guardar y publicar';setTimeout(function(){setProg(pg,null)},600)})};
 $('#edDel').onclick=function(){var p=E.p;if(!p)return;if(!confirm('¿Eliminar “'+p.name+'” de la tienda?'))return;
@@ -798,7 +827,14 @@ $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stP
 
 /* ---------- Inicio ---------- */
 $('#yr').textContent=new Date().getFullYear();drawSnd();renderAll();
-if(S.key){api('/api/login',{method:'POST'}).then(function(){setOwner(true);load(true)}).catch(function(){load()})}else load();
+function takeShared(){if(!/[?&]compartido=\d+/.test(location.search))return Promise.resolve([]);history.replaceState(null,'',location.pathname+location.hash);
+ if(!('caches' in window))return Promise.resolve([]);
+ return caches.open('vrg-compartido').then(function(c){return c.keys().then(function(ks){return Promise.all(ks.map(function(k,i){return c.match(k).then(function(r){return r.blob()}).then(function(b){c.delete(k);var t=b.type||'image/jpeg';return new File([b],'whatsapp-'+i+'.'+(t.split('/')[1]||'jpg'),{type:t})})}))})}).catch(function(){return []})}
+var ready=S.key?api('/api/login',{method:'POST'}).then(function(){setOwner(true);return load(true)}).catch(function(){return load()}):load();
+ready.then(takeShared).then(function(fs){if(!fs.length)return;
+ if(document.body.classList.contains('owner'))startQueue(fs,'vestidos',false);
+ else{PENDING=fs;askKey('Recibiste '+fs.length+(fs.length>1?' fotos':' foto')+' para publicar. Ingresa la clave para abrir el candado.')}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 })();
 </script>
 </body>

@@ -15,14 +15,27 @@ La tienda infantil (raíz del repositorio) no se modifica.
 | `api/products.js`  | Lee (público) y guarda (solo dueña) el catálogo en Vercel Blob             |
 | `api/upload.js`    | Recibe las fotos procesadas en el celular y las guarda en Vercel Blob       |
 | `img/`             | Foto de la tienda: fondo permanente (`fondo.webp`) y portada por defecto (`portada.webp`) |
+| `manifest.webmanifest`, `sw.js` | App instalable y recepción de fotos compartidas desde WhatsApp |
 | `vercel.json`      | Cabeceras de seguridad y permiso de cámara                                  |
 
-## Modo dueña
+## Modo dueña (candado)
 
-1. Abrir la tienda en el celular y tocar el candado.
-2. Ingresar la clave (la misma de la tienda infantil).
-3. **+ Agregar producto** → **Cámara** → completar nombre, precio, sección, tallas → **Guardar y publicar**.
-   El cambio queda en línea de inmediato, sin subir archivos a GitHub.
+- Candado **cerrado** (ícono normal): tocarlo pide la clave (la misma de la tienda infantil).
+- Candado **abierto** (ícono abierto, fondo rosado y punto verde): modo dueña activo. Queda abierto
+  en ese celular hasta que se toque de nuevo el candado o **Cerrar candado** en la barra de la dueña.
+
+Publicar un producto: **+ Agregar producto** → **Cámara** o **Galería** → nombre, precio, sección,
+tallas → **Guardar y publicar**. El cambio queda en línea de inmediato, sin subir archivos a GitHub.
+En **Galería** se pueden marcar varias fotos: el editor las presenta una tras otra ("foto 2 de 5").
+
+### Fotos que llegan por WhatsApp
+
+- **Android (recomendado):** instalar la tienda en el celular (barra de la dueña → *Instalar en el celular*).
+  Luego, en WhatsApp: abrir la foto (o marcar varias) → Compartir → **RD Girls**. La tienda se abre con
+  las fotos listas para publicar; si el candado está cerrado, pide la clave primero.
+- **iPhone:** iOS no permite que una página web reciba fotos compartidas. Guardar la foto desde WhatsApp
+  (Compartir → Guardar) y elegirla en **Galería**.
+- WhatsApp comprime las fotos (≈1600 px). Para máxima calidad, pedir que se envíen como **Documento**.
 
 Cada foto se procesa en el propio celular antes de subirla: orientación correcta, recorte 4:5
 con encuadre ajustable, corrección automática de luz, color y nitidez, y dos versiones
