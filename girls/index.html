@@ -24,6 +24,7 @@
   :root{--ink:#f6eee8;--ink-2:#c9bbb3;--line:#3a3035;--cream:#171215;--card:#211a1e;--sand:#2a2125;--blush:#3b252b;--rose:#e0768a;--rose-d:#f08ea1;--sh:0 10px 30px -12px rgba(0,0,0,.6);--sh-l:0 30px 60px -20px rgba(0,0,0,.7)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--f-b);background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:var(--tab);overflow-x:hidden}
 /* Foto de la tienda como fondo permanente, con movimiento lento y velo para legibilidad */
@@ -328,7 +329,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 <div class="ownerbar" role="toolbar" aria-label="Herramientas de la dueña">
   <span class="dot"></span><span style="white-space:nowrap">Modo dueña</span>
   <button class="btn ob-w" id="obAdd">+ Agregar producto</button>
-  <button class="btn ob-g" id="obSet">Portada y temporada</button>
+  <button class="btn ob-g" id="obSet">Portada y ofertas</button>
   <button class="btn ob-g" id="obInst" hidden>Instalar en el celular</button>
   <button class="btn ob-g" id="obOut">Cerrar candado</button>
 </div>
@@ -337,7 +338,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 <section class="hero" id="inicio">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow" id="hEyebrow">Nueva temporada</span>
+      <span class="eyebrow" id="hEyebrow">Nueva colección</span>
       <h1>Visita tu tienda<br>y viste <em>a tu gusto.</em></h1>
       <p class="lead">Moda para mujer en San Cristóbal: piezas <span class="rot" id="rot">elegantes</span> para el trabajo, la salida y el fin de semana. Eliges, armas tu bolsa y confirmas por WhatsApp.</p>
       <div class="cta">
@@ -366,7 +367,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <div class="season reveal">
       <div>
         <span class="eyebrow" id="sEyebrow">Ofertas de temporada</span>
-        <div class="big" id="sBig">Navidad</div>
+        <div class="big" id="sBig">Ofertas</div>
         <p class="sub" id="sText">Precios especiales en piezas seleccionadas por tiempo limitado.</p>
       </div>
       <div class="rail" id="railOffers"></div>
@@ -393,7 +394,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <div class="chips" id="chips" role="tablist" aria-label="Secciones"></div>
       <div class="filters">
         <label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar vestido, jeans, negro, talla M…" autocomplete="off"></label>
-        <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Novedades</option><option value="lo">Precio: menor a mayor</option><option value="hi">Precio: mayor a menor</option></select>
+        <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Novedades</option><option value="az">Nombre A–Z</option></select>
       </div>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
@@ -420,7 +421,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     </div>
     <div><h4>Tienda</h4><ul><li><a href="#ofertas">Ofertas</a></li><li><a href="#tendencias">Tendencias</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="https://tienda-vestuario-rd.vercel.app" rel="noopener">Vestuario RD Kids</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><p>San Cristóbal, República Dominicana</p></li><li><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp +1 (809) 940-9400</a></li></ul></div>
-    <div class="legal"><span>© <span id="yr"></span> Vestuario RD Girls</span><span>Precios en pesos dominicanos (RD$)</span></div>
+    <div class="legal"><span>© <span id="yr"></span> Vestuario RD Girls</span><span>Precio y disponibilidad por WhatsApp</span></div>
   </div>
 </footer>
 
@@ -439,9 +440,8 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   <div class="d-h"><h3>Tu bolsa</h3><button class="ib" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="d-b" id="bagList"></div>
   <div class="d-f">
-    <div class="tot"><span>Total estimado</span><span id="bagTot">RD$ 0</span></div>
-    <button class="btn btn-r" style="width:100%" id="bagSend"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>Pedir por WhatsApp</button>
-    <p class="note">Los precios a consultar se confirman en el chat.</p>
+        <button class="btn btn-r" style="width:100%" id="bagSend"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>Consultar por WhatsApp</button>
+    <p class="note">Te respondemos con precio y disponibilidad de cada prenda.</p>
   </div>
 </aside>
 
@@ -496,10 +496,6 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <form class="form" id="fEdit">
       <h3 id="edTitle">Nuevo producto</h3>
       <div class="fld"><label for="eName">Nombre</label><input id="eName" required maxlength="80" placeholder="Vestido midi satinado"></div>
-      <div class="row2">
-        <div class="fld"><label for="ePrice">Precio RD$</label><input id="ePrice" type="number" inputmode="numeric" min="0" step="1" placeholder="Vacío = a consultar"></div>
-        <div class="fld"><label for="eOld">Precio anterior RD$</label><input id="eOld" type="number" inputmode="numeric" min="0" step="1" placeholder="Para mostrar oferta"></div>
-      </div>
       <div class="fld"><label for="eSec">Sección</label><select id="eSec"></select></div>
       <div class="row2">
         <div class="fld"><label for="eSizes">Tallas</label><input id="eSizes" placeholder="XS, S, M, L, XL"></div>
@@ -535,9 +531,8 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <button class="btn btn-g btn-s" type="button" id="stNoHero">Quitar foto de portada</button>
     </div>
     <form class="form" id="fSet">
-      <h3>Portada y temporada</h3>
-      <div class="fld"><label for="sTitle">Nombre de la temporada</label><input id="sTitle" maxlength="30" placeholder="Navidad"></div>
-      <div class="fld"><label for="sTxt">Texto de la oferta</label><input id="sTxt" maxlength="140" placeholder="Hasta 30% en piezas seleccionadas"></div>
+      <h3>Portada y ofertas</h3>
+      <div class="fld"><label for="sTxt">Texto de la oferta</label><input id="sTxt" maxlength="140" placeholder="Piezas seleccionadas con precio especial"></div>
       <div class="fld"><label for="sTrends">Tendencias (separadas por coma)</label><input id="sTrends" maxlength="300"></div>
       <div class="fld"><label for="sWa">WhatsApp de pedidos</label><input id="sWa" inputmode="tel" maxlength="20" placeholder="18099409400"></div>
       <div class="prog" id="stProg"><i></i></div>
@@ -564,9 +559,6 @@ var SECTIONS=[
 var SEC=SECTIONS.reduce(function(m,s){m[s.id]=s;return m},{});
 var DEF_WA='18099409400';
 var DEF_TRENDS=['Tonos tierra','Lino fresco','Satén','Denim total','Blanco total','Estampado floral'];
-function autoSeason(){var m=new Date().getMonth();
-  if(m===11||m===0)return 'Navidad';if(m===1)return 'San Valentín';if(m===2||m===3)return 'Primavera';if(m===4)return 'Día de las Madres';
-  if(m>=5&&m<=7)return 'Verano';if(m===8||m===9)return 'Otoño';return 'Black Friday';}
 
 var S={products:[],settings:{},sec:'all',q:'',sort:'new',bag:store.get('vrg_bag',[]),snd:store.get('vrg_snd',true),key:store.get('vrg_key',null)};
 
@@ -584,13 +576,12 @@ $('#bSound').onclick=function(){S.snd=!S.snd;store.set('vrg_snd',S.snd);drawSnd(
 document.addEventListener('click',function(e){if(e.target.closest('[data-snd],.chip,.trend,.sz'))sfx.tap()});
 
 /* ---------- Utilidades ---------- */
-var fmt=function(n){return 'RD$ '+Number(n).toLocaleString('es-DO',{maximumFractionDigits:0})};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
 var wa=function(){return String(S.settings.wa||DEF_WA).replace(/\D/g,'')};
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
 function visible(){return S.products.filter(function(p){return !p.hidden||document.body.classList.contains('owner')})}
-function priceHTML(p){if(!(p.price>0))return '<span class="ask">Precio a consultar</span>';return fmt(p.price)+(p.old>p.price?'<s>'+fmt(p.old)+'</s>':'')}
+function priceHTML(p){return '<span class="ask">Consultar precio</span>'}
 
 /* ---------- Paneles ---------- */
 var openEl=null;
@@ -602,8 +593,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 
 /* ---------- Render ---------- */
 function card(p){var s=SEC[p.sec]||{n:'Colección'};var tags='';
- if(p.tags&&p.tags.indexOf('oferta')>-1&&p.old>p.price&&p.price>0)tags+='<span class="tg of">-'+Math.round(100-p.price/p.old*100)+'%</span>';
- else if(p.tags&&p.tags.indexOf('oferta')>-1)tags+='<span class="tg of">Oferta</span>';
+ if(p.tags&&p.tags.indexOf('oferta')>-1)tags+='<span class="tg of">Oferta</span>';
  if(p.tags&&p.tags.indexOf('nuevo')>-1)tags+='<span class="tg">Nuevo</span>';
  if(p.tags&&p.tags.indexOf('tendencia')>-1)tags+='<span class="tg tr">Tendencia</span>';
  return '<article class="card" data-id="'+p.id+'"><div class="pic" data-open>'+(p.thumb?'<img loading="lazy" decoding="async" src="'+esc(p.thumb)+'" alt="'+esc(p.name)+'">':'')+
@@ -619,7 +609,7 @@ function renderChips(){var list=visible();var h='<button class="chip'+(S.sec==='
 function renderGrid(){var list=visible(),q=norm(S.q);
  if(S.sec!=='all')list=list.filter(function(p){return p.sec===S.sec});
  if(q)list=list.filter(function(p){return norm([p.name,p.desc,p.colors,p.sizes,(SEC[p.sec]||{}).n].join(' ')).indexOf(q)>-1});
- list=list.slice().sort(function(a,b){if(S.sort==='lo')return (a.price||9e9)-(b.price||9e9);if(S.sort==='hi')return (b.price||0)-(a.price||0);return (b.t||0)-(a.t||0)});
+ list=list.slice().sort(function(a,b){if(S.sort==='az')return String(a.name).localeCompare(String(b.name),'es');return (b.t||0)-(a.t||0)});
  var h=list.map(card).join('');
  if(!list.length){
    if(q)h='<div class="empty">No encontramos prendas para “'+esc(S.q)+'”. Prueba con otra palabra.</div>';
@@ -632,12 +622,12 @@ function renderRails(){var v=visible().filter(function(p){return !p.hidden});
  $('#railOffers').innerHTML=off.length?off.map(card).join(''):ph('Ofertas de temporada')+ph('Precios especiales');
  $('#railTrends').innerHTML=tr.length?tr.map(card).join(''):ph('Nuevas tendencias')+ph('Selección de la tienda')+ph('Looks completos');
  observe()}
-function renderSettings(){var st=S.settings,season=st.season||autoSeason();
- $('#sBig').textContent=season;$('#hEyebrow').textContent='Temporada '+season;$('#sText').textContent=st.offer||'Precios especiales en piezas seleccionadas por tiempo limitado.';
+function renderSettings(){var st=S.settings;
+ $('#sText').textContent=st.offer||'Piezas seleccionadas con precio especial. Consulta por WhatsApp.';
  var trends=(st.trends&&st.trends.length?st.trends:DEF_TRENDS);
  $('#trends').innerHTML=trends.map(function(t){return '<button class="trend" data-q="'+esc(t)+'">'+esc(t)+'</button>'}).join('');
  $('#tag1').textContent=trends[0]||'Tendencias';
- var m=['Visita tu tienda y viste a tu gusto','Temporada '+season].concat(trends,['Pedidos por WhatsApp','San Cristóbal · RD']);
+ var m=['Visita tu tienda y viste a tu gusto','Ofertas de temporada'].concat(trends,['Pedidos por WhatsApp','San Cristóbal · RD']);
  var once=m.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');$('#marq').innerHTML=once+once;
  $('#heroImg').src=st.hero||'img/portada.webp';
  $('#waLink').href='https://wa.me/'+wa();
@@ -682,13 +672,13 @@ $('#pdZoom').addEventListener('click',function(e){var z=this,im=$('#pdImg'),r=z.
 /* ---------- Bolsa ---------- */
 function saveBag(){store.set('vrg_bag',S.bag)}
 function addToBag(p,size){var k=p.id+'|'+size,it=S.bag.find(function(x){return x.k===k});
- if(it)it.q++;else S.bag.push({k:k,id:p.id,name:p.name,size:size,price:p.price||0,img:p.thumb||'',q:1});
+ if(it)it.q++;else S.bag.push({k:k,id:p.id,name:p.name,size:size,img:p.thumb||'',q:1});
  saveBag();renderBag();sfx.add();toast('Agregado a tu bolsa: '+p.name);$$('[data-count]').forEach(function(b){b.parentNode.classList.remove('bump');void b.offsetWidth;b.parentNode.classList.add('bump')})}
-function renderBag(){var n=S.bag.reduce(function(a,b){return a+b.q},0),tot=S.bag.reduce(function(a,b){return a+b.q*(b.price||0)},0);
+function renderBag(){var n=S.bag.reduce(function(a,b){return a+b.q},0);
  $$('[data-count]').forEach(function(b){b.textContent=n;b.classList.toggle('on',n>0)});
- $('#bagTot').textContent=fmt(tot);$('#bagSend').disabled=!n;
+ $('#bagSend').disabled=!n;
  $('#bagList').innerHTML=n?S.bag.map(function(it,i){return '<div class="line">'+(it.img?'<img src="'+esc(it.img)+'" alt="">':'<div class="noimg"></div>')+
-  '<div><h4>'+esc(it.name)+'</h4><small>'+(it.size?'Talla '+esc(it.size)+' · ':'')+(it.price?fmt(it.price):'A consultar')+'</small>'+
+  '<div><h4>'+esc(it.name)+'</h4><small>'+(it.size?'Talla '+esc(it.size):'Precio a consultar')+'</small>'+
   '<div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Menos">−</button><span>'+it.q+'</span><button data-q="1" data-i="'+i+'" aria-label="Más">+</button></div></div>'+
   '<button class="rm" data-rm="'+i+'">Quitar</button></div>'}).join(''):'<div class="empty"><div style="font-size:40px">👜</div><p style="margin-top:8px">Tu bolsa está vacía.<br>Explora el catálogo y agrega lo que te guste.</p></div>'}
 $('#bagList').addEventListener('click',function(e){var b=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
@@ -696,8 +686,8 @@ $('#bagList').addEventListener('click',function(e){var b=e.target.closest('[data
  else if(r){S.bag.splice(+r.dataset.rm,1);sfx.close()}else return;saveBag();renderBag()});
 function openBag(){renderBag();open($('#bag'))}
 $('#bBag').onclick=openBag;$('#tBag').onclick=openBag;
-$('#bagSend').onclick=function(){var tot=0,lines=S.bag.map(function(it){tot+=it.q*(it.price||0);return '• '+it.name+(it.size?' (talla '+it.size+')':'')+' x'+it.q+' — '+(it.price?fmt(it.price*it.q):'a consultar')});
- var msg='Hola, quiero hacer este pedido en Vestuario RD Girls:\n\n'+lines.join('\n')+'\n\nTotal estimado: '+fmt(tot)+'\n\nMi nombre: ';
+$('#bagSend').onclick=function(){var lines=S.bag.map(function(it){return '• '+it.name+(it.size?' (talla '+it.size+')':'')+' x'+it.q});
+ var msg='Hola, me interesan estas prendas de Vestuario RD Girls. ¿Me indicas precio y disponibilidad?\n\n'+lines.join('\n')+'\n\nMi nombre: ';
  window.open('https://wa.me/'+wa()+'?text='+encodeURIComponent(msg),'_blank','noopener');sfx.ok()};
 
 /* Barra inferior: resaltar sección activa */
@@ -769,7 +759,7 @@ var E={p:null,src:null,dirty:false,file:false};
 $('#eSec').innerHTML=SECTIONS.map(function(s){return '<option value="'+s.id+'">'+s.n+'</option>'}).join('');
 function openEditor(p,sec,keepQ){if(!keepQ){Q=[];qTotal=0;qPos=0}E={p:p,src:null,dirty:false};$('#edErr').textContent='';setProg($('#edProg'),null);
  $('#edTitle').textContent=p?'Editar producto':'Nuevo producto';$('#edDel').hidden=!p;
- $('#eName').value=p?p.name:'';$('#ePrice').value=p&&p.price?p.price:'';$('#eOld').value=p&&p.old?p.old:'';$('#eSec').value=p?p.sec:(sec||'vestidos');
+ $('#eName').value=p?p.name:'';$('#eSec').value=p?p.sec:(sec||'vestidos');
  $('#eSizes').value=p?p.sizes||'':'S, M, L';$('#eColors').value=p?p.colors||'':'';$('#eDesc').value=p?p.desc||'':'';
  var t=(p&&p.tags)||['nuevo'];$('#tNew').checked=t.indexOf('nuevo')>-1;$('#tOff').checked=t.indexOf('oferta')>-1;$('#tTr').checked=t.indexOf('tendencia')>-1;$('#tHid').checked=!!(p&&p.hidden);
  $('#edFocusW').hidden=true;$('#edEnhW').hidden=true;$('#edFocus').value=50;$('#edQual').textContent='';
@@ -793,7 +783,7 @@ function cleanup(urls){urls=urls.filter(Boolean);if(urls.length)api('/api/upload
 
 $('#fEdit').onsubmit=function(e){e.preventDefault();var btn=$('#edSave'),pg=$('#edProg');$('#edErr').textContent='';
  var p=E.p?Object.assign({},E.p):{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()};
- p.name=$('#eName').value.trim();p.price=+$('#ePrice').value||0;p.old=+$('#eOld').value||0;p.sec=$('#eSec').value;
+ p.name=$('#eName').value.trim();delete p.price;delete p.old;p.sec=$('#eSec').value;
  p.sizes=$('#eSizes').value.trim();p.colors=$('#eColors').value.trim();p.desc=$('#eDesc').value.trim();
  p.tags=[$('#tNew').checked&&'nuevo',$('#tOff').checked&&'oferta',$('#tTr').checked&&'tendencia'].filter(Boolean);p.hidden=$('#tHid').checked;
  if(!E.dirty&&!p.full){$('#edErr').textContent='Agrega una foto con la cámara o desde la galería.';sfx.err();return}
@@ -812,17 +802,17 @@ $('#edDel').onclick=function(){var p=E.p;if(!p)return;if(!confirm('¿Eliminar �
 /* ---------- Portada y temporada ---------- */
 var HS={src:null,remove:false};
 function openSettings(){var st=S.settings;HS={src:null,remove:false};$('#stErr').textContent='';setProg($('#stProg'),null);
- $('#sTitle').value=st.season||'';$('#sTitle').placeholder=autoSeason()+' (automático)';$('#sTxt').value=st.offer||'';$('#sTrends').value=(st.trends&&st.trends.length?st.trends:DEF_TRENDS).join(', ');$('#sWa').value=st.wa||DEF_WA;
+ $('#sTxt').value=st.offer||'';$('#sTrends').value=(st.trends&&st.trends.length?st.trends:DEF_TRENDS).join(', ');$('#sWa').value=st.wa||DEF_WA;
  $('#stPrev').innerHTML=st.hero?'<img src="'+esc(st.hero)+'" alt="">':'<span>Foto de portada<br>(opcional)</span>';open($('#mSet'))}
 $$('[data-hero]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;$('#stPrev').classList.add('busy');
  loadBitmap(f).then(function(b){HS.src=b;HS.remove=false;var c=render(b,{ratio:.8,h:900,enhance:true,sharpen:.3});c.toBlob(function(bl){$('#stPrev').innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="">';$('#stPrev').classList.remove('busy')},'image/jpeg',.85)})
  .catch(function(e){$('#stPrev').classList.remove('busy');$('#stErr').textContent=e.message})}});
 $('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHTML='<span>Sin foto de portada</span>'};
 $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stProg'),st=Object.assign({},S.settings),old=[];
- st.season=$('#sTitle').value.trim();st.offer=$('#sTxt').value.trim();st.trends=$('#sTrends').value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,12);
+ delete st.season;st.offer=$('#sTxt').value.trim();st.trends=$('#sTrends').value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,12);
  st.wa=$('#sWa').value.replace(/\D/g,'')||DEF_WA;b.disabled=true;b.textContent='Publicando…';setProg(pg,10);
  var step=HS.src?makeVersions(HS.src,{ratio:.8,enhance:true}).then(function(v){setProg(pg,40);return upload(v.full,'full')}).then(function(u){old=[st.hero];st.hero=u}):Promise.resolve(HS.remove?(old=[st.hero],st.hero=''):0);
- step.then(function(){setProg(pg,80);S.settings=st;return persist()}).then(function(){setProg(pg,100);cleanup(old);sfx.ok();toast('Portada y temporada publicadas');close(true);renderAll()})
+ step.then(function(){setProg(pg,80);S.settings=st;return persist()}).then(function(){setProg(pg,100);cleanup(old);sfx.ok();toast('Portada y ofertas publicadas');close(true);renderAll()})
  .catch(function(err){$('#stErr').textContent=err.message||'No se pudo publicar';sfx.err()}).then(function(){b.disabled=false;b.textContent='Guardar y publicar'})};
 
 /* ---------- Inicio ---------- */

@@ -24,7 +24,7 @@ La tienda infantil (raíz del repositorio) no se modifica.
 - Candado **abierto** (ícono abierto, fondo rosado y punto verde): modo dueña activo. Queda abierto
   en ese celular hasta que se toque de nuevo el candado o **Cerrar candado** en la barra de la dueña.
 
-Publicar un producto: **+ Agregar producto** → **Cámara** o **Galería** → nombre, precio, sección,
+Publicar un producto: **+ Agregar producto** → **Cámara** o **Galería** → nombre, sección,
 tallas → **Guardar y publicar**. El cambio queda en línea de inmediato, sin subir archivos a GitHub.
 En **Galería** se pueden marcar varias fotos: el editor las presenta una tras otra ("foto 2 de 5").
 
@@ -40,6 +40,13 @@ En **Galería** se pueden marcar varias fotos: el editor las presenta una tras o
 Cada foto se procesa en el propio celular antes de subirla: orientación correcta, recorte 4:5
 con encuadre ajustable, corrección automática de luz, color y nitidez, y dos versiones
 (grande de hasta 1920 × 2400 px y miniatura de 720 × 900 px) en WebP.
+
+## Precios y ofertas
+
+- La tienda **no publica precios**: cada prenda muestra *Consultar precio* y la bolsa envía por WhatsApp
+  la lista de prendas para que la dueña responda con el valor.
+- La sección de ofertas no usa nombres de temporada (Navidad, etc.); se marca una prenda con la etiqueta
+  **Oferta** y el texto se edita en *Portada y ofertas*.
 
 ## Configuración en Vercel
 
