@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vestuario RD Girls · Visita tu tienda y viste a tu gusto</title>
-<meta name="description" content="Moda para mujer en San Cristóbal, República Dominicana. Ofertas de temporada, tendencias y pedidos por WhatsApp.">
+<meta name="description" content="Moda para mujer en San Cristóbal, República Dominicana. Catálogo por secciones y consultas por WhatsApp.">
 <meta name="theme-color" content="#211a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8475d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' fill='%23faf5ef' text-anchor='middle' font-style='italic'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -312,8 +312,6 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Vestuario RD Girls, inicio">Vestuario RD <em>Girls</em></a>
     <nav class="nav" aria-label="Menú principal">
-      <a href="#ofertas" data-snd>Ofertas</a>
-      <a href="#tendencias" data-snd>Tendencias</a>
       <a href="#catalogo" data-snd>Catálogo</a>
       <a href="#comprar" data-snd>Cómo comprar</a>
     </nav>
@@ -329,7 +327,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 <div class="ownerbar" role="toolbar" aria-label="Herramientas de la dueña">
   <span class="dot"></span><span style="white-space:nowrap">Modo dueña</span>
   <button class="btn ob-w" id="obAdd">+ Agregar producto</button>
-  <button class="btn ob-g" id="obSet">Portada y ofertas</button>
+  <button class="btn ob-g" id="obSet">Portada</button>
   <button class="btn ob-g" id="obInst" hidden>Instalar en el celular</button>
   <button class="btn ob-g" id="obOut">Cerrar candado</button>
 </div>
@@ -343,7 +341,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <p class="lead">Moda para mujer en San Cristóbal: piezas <span class="rot" id="rot">elegantes</span> para el trabajo, la salida y el fin de semana. Eliges, armas tu bolsa y confirmas por WhatsApp.</p>
       <div class="cta">
         <a class="btn btn-p" href="#catalogo" data-snd>Ver catálogo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-g" href="#ofertas" data-snd>Ofertas de temporada</a>
+        <button class="btn btn-g" type="button" id="hSearch" data-snd>Buscar una prenda</button>
       </div>
       <div class="stats">
         <div><b id="stN">—</b>prendas</div>
@@ -354,7 +352,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <div class="stage" aria-hidden="true">
       <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
       <div class="frame" id="heroFrame"><img id="heroImg" src="img/portada.webp" alt="Interior de la tienda Vestuario RD Girls" decoding="async" fetchpriority="high"></div>
-      <div class="tagf t1"><i>✦</i><span id="tag1">Tendencias de la semana</span></div>
+      <div class="tagf t1"><i>✦</i><span id="tag1">Nueva colección</span></div>
       <div class="tagf t2"><i>❀</i><span>Pedidos por WhatsApp</span></div>
     </div>
   </div>
@@ -362,30 +360,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-<section class="sec" id="ofertas">
-  <div class="wrap">
-    <div class="season reveal">
-      <div>
-        <span class="eyebrow" id="sEyebrow">Ofertas de temporada</span>
-        <div class="big" id="sBig">Ofertas</div>
-        <p class="sub" id="sText">Precios especiales en piezas seleccionadas por tiempo limitado.</p>
-      </div>
-      <div class="rail" id="railOffers"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="tendencias" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-h reveal">
-      <div><h2>Lo que <em>se lleva</em></h2><p class="sub">Tendencias elegidas por la tienda esta temporada.</p></div>
-    </div>
-    <div class="trends reveal" id="trends"></div>
-    <div class="rail" id="railTrends"></div>
-  </div>
-</section>
-
-<section class="sec" id="catalogo" style="padding-top:20px">
+<section class="sec" id="catalogo" style="padding-top:48px">
   <div class="wrap">
     <div class="sec-h reveal">
       <div><h2>Catálogo</h2><p class="sub">Filtra por sección o busca por nombre, color o talla.</p></div>
@@ -417,9 +392,9 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   <div class="wrap">
     <div>
       <div class="logo">Vestuario RD <em>Girls</em></div>
-      <p style="margin-top:12px;max-width:26em">Visita tu tienda y viste a tu gusto. Moda para mujer con ofertas por temporada y tendencias.</p>
+      <p style="margin-top:12px;max-width:26em">Visita tu tienda y viste a tu gusto. Moda para mujer en San Cristóbal, República Dominicana.</p>
     </div>
-    <div><h4>Tienda</h4><ul><li><a href="#ofertas">Ofertas</a></li><li><a href="#tendencias">Tendencias</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="https://tienda-vestuario-rd.vercel.app" rel="noopener">Vestuario RD Kids</a></li></ul></div>
+    <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="https://tienda-vestuario-rd.vercel.app" rel="noopener">Vestuario RD Kids</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><p>San Cristóbal, República Dominicana</p></li><li><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp +1 (809) 940-9400</a></li></ul></div>
     <div class="legal"><span>© <span id="yr"></span> Vestuario RD Girls</span><span>Precio y disponibilidad por WhatsApp</span></div>
   </div>
@@ -428,7 +403,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 <nav class="tabbar" aria-label="Menú rápido">
   <a href="#inicio" class="on" data-tab><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Inicio</a>
   <a href="#catalogo" data-tab><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catálogo</a>
-  <a href="#ofertas" data-tab><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Ofertas</a>
+  <a href="#comprar" data-tab><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>Comprar</a>
   <button id="tSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</button>
   <button id="tBag"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Bolsa<span class="badge" data-count>0</span></button>
 </nav>
@@ -519,7 +494,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
 </div>
 
 <!-- Portada y temporada -->
-<div class="modal md" id="mSet" role="dialog" aria-modal="true" aria-label="Portada y temporada">
+<div class="modal md" id="mSet" role="dialog" aria-modal="true" aria-label="Portada">
   <button class="ib x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="ed">
     <div class="ph-zone">
@@ -531,9 +506,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <button class="btn btn-g btn-s" type="button" id="stNoHero">Quitar foto de portada</button>
     </div>
     <form class="form" id="fSet">
-      <h3>Portada y ofertas</h3>
-      <div class="fld"><label for="sTxt">Texto de la oferta</label><input id="sTxt" maxlength="140" placeholder="Piezas seleccionadas con precio especial"></div>
-      <div class="fld"><label for="sTrends">Tendencias (separadas por coma)</label><input id="sTrends" maxlength="300"></div>
+      <h3>Portada</h3>
       <div class="fld"><label for="sWa">WhatsApp de pedidos</label><input id="sWa" inputmode="tel" maxlength="20" placeholder="18099409400"></div>
       <div class="prog" id="stProg"><i></i></div>
       <div class="err" id="stErr"></div>
@@ -558,7 +531,6 @@ var SECTIONS=[
 ];
 var SEC=SECTIONS.reduce(function(m,s){m[s.id]=s;return m},{});
 var DEF_WA='18099409400';
-var DEF_TRENDS=['Tonos tierra','Lino fresco','Satén','Denim total','Blanco total','Estampado floral'];
 
 var S={products:[],settings:{},sec:'all',q:'',sort:'new',bag:store.get('vrg_bag',[]),snd:store.get('vrg_snd',true),key:store.get('vrg_key',null)};
 
@@ -616,23 +588,13 @@ function renderGrid(){var list=visible(),q=norm(S.q);
    else h=(S.sec==='all'?SECTIONS:[SEC[S.sec]]).map(soon).join('');
  } else if(document.body.classList.contains('owner')&&!q){h+=soon(SEC[S.sec]||{id:'vestidos',n:'Nuevo producto',i:'＋'})}
  $('#grid').innerHTML=h;observe()}
-function renderRails(){var v=visible().filter(function(p){return !p.hidden});
- var off=v.filter(function(p){return p.tags&&p.tags.indexOf('oferta')>-1}),tr=v.filter(function(p){return p.tags&&p.tags.indexOf('tendencia')>-1});
- var ph=function(txt){return '<div class="soon" style="min-width:190px"><div><div class="ic">✦</div><b>Muy pronto</b>'+txt+'</div></div>'};
- $('#railOffers').innerHTML=off.length?off.map(card).join(''):ph('Ofertas de temporada')+ph('Precios especiales');
- $('#railTrends').innerHTML=tr.length?tr.map(card).join(''):ph('Nuevas tendencias')+ph('Selección de la tienda')+ph('Looks completos');
- observe()}
 function renderSettings(){var st=S.settings;
- $('#sText').textContent=st.offer||'Piezas seleccionadas con precio especial. Consulta por WhatsApp.';
- var trends=(st.trends&&st.trends.length?st.trends:DEF_TRENDS);
- $('#trends').innerHTML=trends.map(function(t){return '<button class="trend" data-q="'+esc(t)+'">'+esc(t)+'</button>'}).join('');
- $('#tag1').textContent=trends[0]||'Tendencias';
- var m=['Visita tu tienda y viste a tu gusto','Ofertas de temporada'].concat(trends,['Pedidos por WhatsApp','San Cristóbal · RD']);
+ var m=['Visita tu tienda y viste a tu gusto','Nueva colección','Vestidos','Blusas','Jeans','Conjuntos','Calzado','Accesorios','Pedidos por WhatsApp','San Cristóbal · RD'];
  var once=m.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');$('#marq').innerHTML=once+once;
  $('#heroImg').src=st.hero||'img/portada.webp';
  $('#waLink').href='https://wa.me/'+wa();
  var n=visible().filter(function(p){return !p.hidden}).length;$('#stN').textContent=n;$('#stS').textContent=SECTIONS.length}
-function renderAll(){renderChips();renderGrid();renderRails();renderSettings();renderBag()}
+function renderAll(){renderChips();renderGrid();renderSettings();renderBag()}
 
 /* Animación de entrada */
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px'}):null;
@@ -645,9 +607,8 @@ function observe(){$$('.card:not(.in),.reveal:not(.in)').forEach(function(el,i){
 $('#chips').addEventListener('click',function(e){var b=e.target.closest('[data-sec]');if(!b)return;S.sec=b.dataset.sec;renderChips();renderGrid()});
 var qt;$('#q').addEventListener('input',function(e){clearTimeout(qt);qt=setTimeout(function(){S.q=e.target.value.trim();renderGrid()},160)});
 $('#sort').onchange=function(e){S.sort=e.target.value;renderGrid()};
-$('#trends').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;S.q=b.dataset.q;$('#q').value=S.q;S.sec='all';renderChips();renderGrid();location.hash='#catalogo'});
 function focusSearch(){location.hash='#catalogo';setTimeout(function(){$('#q').focus()},350)}
-$('#bSearch').onclick=focusSearch;$('#tSearch').onclick=focusSearch;
+$('#bSearch').onclick=focusSearch;$('#hSearch').onclick=focusSearch;$('#tSearch').onclick=focusSearch;
 document.addEventListener('click',function(e){
  var c=e.target.closest('.card[data-id]');var nw=e.target.closest('[data-new]');
  if(nw){e.preventDefault();openEditor(null,nw.dataset.new);return}
@@ -693,7 +654,7 @@ $('#bagSend').onclick=function(){var lines=S.bag.map(function(it){return '• '+
 /* Barra inferior: resaltar sección activa */
 var tabs=$$('[data-tab]');
 if(io){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50%'});
- ['inicio','ofertas','catalogo'].forEach(function(id){so.observe(document.getElementById(id))})}
+ ['inicio','catalogo','comprar'].forEach(function(id){so.observe(document.getElementById(id))})}
 
 /* ---------- Datos ---------- */
 function load(fresh){return fetch('/api/products'+(fresh?'?t='+Date.now():''),{cache:fresh?'no-store':'default'}).then(function(r){return r.json()}).then(function(d){
@@ -802,17 +763,17 @@ $('#edDel').onclick=function(){var p=E.p;if(!p)return;if(!confirm('¿Eliminar �
 /* ---------- Portada y temporada ---------- */
 var HS={src:null,remove:false};
 function openSettings(){var st=S.settings;HS={src:null,remove:false};$('#stErr').textContent='';setProg($('#stProg'),null);
- $('#sTxt').value=st.offer||'';$('#sTrends').value=(st.trends&&st.trends.length?st.trends:DEF_TRENDS).join(', ');$('#sWa').value=st.wa||DEF_WA;
+ $('#sWa').value=st.wa||DEF_WA;
  $('#stPrev').innerHTML=st.hero?'<img src="'+esc(st.hero)+'" alt="">':'<span>Foto de portada<br>(opcional)</span>';open($('#mSet'))}
 $$('[data-hero]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;$('#stPrev').classList.add('busy');
  loadBitmap(f).then(function(b){HS.src=b;HS.remove=false;var c=render(b,{ratio:.8,h:900,enhance:true,sharpen:.3});c.toBlob(function(bl){$('#stPrev').innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="">';$('#stPrev').classList.remove('busy')},'image/jpeg',.85)})
  .catch(function(e){$('#stPrev').classList.remove('busy');$('#stErr').textContent=e.message})}});
 $('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHTML='<span>Sin foto de portada</span>'};
 $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stProg'),st=Object.assign({},S.settings),old=[];
- delete st.season;st.offer=$('#sTxt').value.trim();st.trends=$('#sTrends').value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,12);
+ delete st.season;delete st.offer;delete st.trends;
  st.wa=$('#sWa').value.replace(/\D/g,'')||DEF_WA;b.disabled=true;b.textContent='Publicando…';setProg(pg,10);
  var step=HS.src?makeVersions(HS.src,{ratio:.8,enhance:true}).then(function(v){setProg(pg,40);return upload(v.full,'full')}).then(function(u){old=[st.hero];st.hero=u}):Promise.resolve(HS.remove?(old=[st.hero],st.hero=''):0);
- step.then(function(){setProg(pg,80);S.settings=st;return persist()}).then(function(){setProg(pg,100);cleanup(old);sfx.ok();toast('Portada y ofertas publicadas');close(true);renderAll()})
+ step.then(function(){setProg(pg,80);S.settings=st;return persist()}).then(function(){setProg(pg,100);cleanup(old);sfx.ok();toast('Portada publicada');close(true);renderAll()})
  .catch(function(err){$('#stErr').textContent=err.message||'No se pudo publicar';sfx.err()}).then(function(){b.disabled=false;b.textContent='Guardar y publicar'})};
 
 /* ---------- Inicio ---------- */

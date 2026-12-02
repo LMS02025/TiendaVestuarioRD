@@ -10,7 +10,7 @@ La tienda infantil (raíz del repositorio) no se modifica.
 
 | Archivo            | Función                                                                   |
 |--------------------|---------------------------------------------------------------------------|
-| `index.html`       | Tienda completa: portada, ofertas de temporada, tendencias, catálogo, bolsa y modo dueña |
+| `index.html`       | Tienda completa: portada, catálogo, cómo comprar, bolsa y modo dueña |
 | `api/login.js`     | Verifica la clave de la dueña (variable de entorno `OWNER_KEY`)            |
 | `api/products.js`  | Lee (público) y guarda (solo dueña) el catálogo en Vercel Blob             |
 | `api/upload.js`    | Recibe las fotos procesadas en el celular y las guarda en Vercel Blob       |
@@ -41,12 +41,12 @@ Cada foto se procesa en el propio celular antes de subirla: orientación correct
 con encuadre ajustable, corrección automática de luz, color y nitidez, y dos versiones
 (grande de hasta 1920 × 2400 px y miniatura de 720 × 900 px) en WebP.
 
-## Precios y ofertas
+## Precios y catálogo
 
 - La tienda **no publica precios**: cada prenda muestra *Consultar precio* y la bolsa envía por WhatsApp
   la lista de prendas para que la dueña responda con el valor.
-- La sección de ofertas no usa nombres de temporada (Navidad, etc.); se marca una prenda con la etiqueta
-  **Oferta** y el texto se edita en *Portada y ofertas*.
+- No hay secciones de ofertas ni tendencias: desde la portada se va directo al catálogo. Las etiquetas
+  **Oferta**, **Nuevo** y **Tendencia** siguen disponibles como distintivo en cada prenda.
 
 ## Configuración en Vercel
 
