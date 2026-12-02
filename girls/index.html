@@ -24,6 +24,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--f-b);background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:var(--tab);overflow-x:hidden}
+/* Foto de la tienda como fondo permanente, con movimiento lento y velo para legibilidad */
+body:before{content:"";position:fixed;inset:-5%;z-index:-2;background:url(img/fondo.webp) center/cover no-repeat;animation:kb 42s ease-in-out infinite alternate;will-change:transform}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(250,245,239,.70) 0,rgba(250,245,239,.82) 45%,rgba(250,245,239,.88) 100%)}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@media (prefers-color-scheme:dark){body:after{background:linear-gradient(180deg,rgba(23,18,21,.66) 0,rgba(23,18,21,.82) 45%,rgba(23,18,21,.9) 100%)}}
 img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -105,10 +110,10 @@ h2{font-family:var(--f-d);font-weight:400;font-size:clamp(32px,4.2vw,52px);line-
 h2 em{font-style:italic;color:var(--rose)}
 .sub{color:var(--ink-2);margin-top:10px;max-width:38em}
 
-.season{background:linear-gradient(120deg,var(--blush),var(--sand));border-radius:28px;padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.season{background:linear-gradient(120deg,color-mix(in srgb,var(--blush) 88%,transparent),color-mix(in srgb,var(--sand) 82%,transparent));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:28px;padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
 .season:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-120px;top:-140px;background:radial-gradient(circle,rgba(184,71,93,.18),transparent 70%)}
 .season .big{font-family:var(--f-d);font-size:clamp(54px,8vw,104px);line-height:.9;color:var(--rose);font-style:italic}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .rail>*{scroll-snap-align:start}
 
 .trends{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
@@ -164,7 +169,7 @@ body.owner .soon button{display:inline-flex}
 
 /* ---------- Cómo comprar ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:var(--card);border-radius:var(--r);padding:30px;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.step{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--r);padding:30px;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s}
 .step:hover{transform:translateY(-6px);box-shadow:var(--sh)}
 .step .n{width:48px;height:48px;border-radius:14px;background:var(--blush);color:var(--rose);display:grid;place-items:center;font-family:var(--f-d);font-size:24px;margin-bottom:18px}
 .step h3{font-size:19px;margin-bottom:6px}
@@ -333,14 +338,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     </div>
     <div class="stage" aria-hidden="true">
       <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-      <div class="frame" id="heroFrame">
-        <div class="ph">
-          <div>
-            <svg viewBox="0 0 120 160" fill="none" stroke="#5a3540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M45 10c0 8 6 14 15 14s15-6 15-14"/><path d="M45 10 30 18l6 30 8-4-4 22-18 76h76L80 66l-4-22 8 4 6-30-15-8"/><path d="M40 66h40"/></svg>
-            <p>Tu estilo, tu tienda</p>
-          </div>
-        </div>
-      </div>
+      <div class="frame" id="heroFrame"><img id="heroImg" src="img/portada.webp" alt="Interior de la tienda Vestuario RD Girls" decoding="async" fetchpriority="high"></div>
       <div class="tagf t1"><i>✦</i><span id="tag1">Tendencias de la semana</span></div>
       <div class="tagf t2"><i>❀</i><span>Pedidos por WhatsApp</span></div>
     </div>
@@ -626,8 +624,7 @@ function renderSettings(){var st=S.settings,season=st.season||autoSeason();
  $('#tag1').textContent=trends[0]||'Tendencias';
  var m=['Visita tu tienda y viste a tu gusto','Temporada '+season].concat(trends,['Pedidos por WhatsApp','San Cristóbal · RD']);
  var once=m.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');$('#marq').innerHTML=once+once;
- var fr=$('#heroFrame');var old=fr.querySelector('img');if(old)old.remove();
- if(st.hero){var im=new Image();im.alt='';im.decoding='async';im.src=st.hero;fr.appendChild(im)}
+ $('#heroImg').src=st.hero||'img/portada.webp';
  $('#waLink').href='https://wa.me/'+wa();
  var n=visible().filter(function(p){return !p.hidden}).length;$('#stN').textContent=n;$('#stS').textContent=SECTIONS.length}
 function renderAll(){renderChips();renderGrid();renderRails();renderSettings();renderBag()}

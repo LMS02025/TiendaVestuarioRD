@@ -14,6 +14,7 @@ La tienda infantil (raíz del repositorio) no se modifica.
 | `api/login.js`     | Verifica la clave de la dueña (variable de entorno `OWNER_KEY`)            |
 | `api/products.js`  | Lee (público) y guarda (solo dueña) el catálogo en Vercel Blob             |
 | `api/upload.js`    | Recibe las fotos procesadas en el celular y las guarda en Vercel Blob       |
+| `img/`             | Foto de la tienda: fondo permanente (`fondo.webp`) y portada por defecto (`portada.webp`) |
 | `vercel.json`      | Cabeceras de seguridad y permiso de cámara                                  |
 
 ## Modo dueña
