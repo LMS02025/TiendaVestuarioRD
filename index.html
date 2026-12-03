@@ -679,7 +679,7 @@ function quick(id){var p=BY[id],e=eff(p);
  '<p class="meta mono">Ref. '+esc(p.code)+'</p>'+
  '<div class="price">'+(e.now!=null?'<b style="font-size:22px">'+money(e.now)+'</b>':'<b class="ask" style="font-size:18px">Consultar precio</b>')+'</div>'+
  '<button class="btn" id="qvAdd">Agregar al carrito</button>'+
- '<a class="btn ghost" style="display:grid;place-items:center;text-decoration:none" href="'+esc(waLink('Hola, quiero información del artículo '+p.code+': '+nm(p)))+'" target="_blank" rel="noopener">Consultar por WhatsApp</a>'+
+ '<a class="btn ghost" style="display:grid;place-items:center;text-decoration:none" href="'+esc(waLink('Hola, quiero información del artículo '+p.code+' · '+nm(p)+'. ¿Está disponible?'))+'" target="_blank" rel="noopener">Consultar por WhatsApp</a>'+
  (S.admin?'<button class="btn sun" id="qvEdit">Cambiar foto y nombre</button>':'')+'</div></div>';
  openPanel('#quick');sfx('pop');
  $('#qvAdd').onclick=function(){burstAt(null,$('#qvAdd'));addToCart(id,null,$('#quick .tile'));closePanel()};
@@ -794,7 +794,7 @@ document.addEventListener('click',function(ev){var t=ev.target;
  if(t.closest('#ckBtn')){ckMode=true;renderCart();sfx('pop');setTimeout(function(){$('#nm')&&$('#nm').focus()},50);return}
 });
 document.addEventListener('submit',function(ev){if(ev.target.id!=='ckForm')return;ev.preventDefault();
- var code='VRD-'+Math.floor(1000+Math.random()*9000),sub=0,lines=S.cart.map(function(l){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;return '• '+l.q+' × '+nm(p)+' ('+p.code+')'});
+ var code='VRD-'+Math.floor(1000+Math.random()*9000),sub=0,lines=S.cart.map(function(l){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;return '• '+p.code+' · '+nm(p)+' × '+l.q});
  var msg='Hola, soy '+$('#nm').value.trim()+'. Quiero consultar precio y disponibilidad del pedido '+code+' en Vestuario RD Kids:\n'+lines.join('\n')+'\nTeléfono: '+$('#tel').value.trim();
  S.cart=[];saveCart();updCount();ckMode=false;
  $('#cartBody').innerHTML='<div style="text-align:center;padding:30px 0;display:grid;gap:12px;justify-items:center">'+I.cartArt.replace('<svg','<svg width="90" height="80"')+'<p style="margin:0;font-family:var(--f-display);font-size:24px">¡Gracias por tu pedido!</p><p class="note" style="font-size:14px">Pedido <b class="mono">'+code+'</b> listo. Envíalo por WhatsApp para confirmar precios y disponibilidad con la tienda en '+PLACE+'.</p><a class="btn" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#1FAF5A;color:#fff" href="'+esc(waLink(msg))+'" target="_blank" rel="noopener">'+I.chat.replace('<svg','<svg width="20" height="20" style="fill:none;stroke:#fff;stroke-width:2"')+'Enviar pedido por WhatsApp</a><p class="note">Número: <b class="mono" style="user-select:all">'+WAT+'</b></p></div>';$('#cartFoot').innerHTML='';sfx('done')});

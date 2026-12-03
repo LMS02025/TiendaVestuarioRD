@@ -166,6 +166,8 @@ body.owner .edit{display:flex}
 .hidden-flag{position:absolute;inset:0;background:rgba(33,26,30,.55);color:#fff;display:grid;place-items:center;font-weight:700;letter-spacing:.06em}
 .meta{padding:12px 4px 0}
 .meta .sc{font-size:12px;color:var(--ink-2);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.02em;color:var(--rose);text-transform:none;white-space:nowrap}
+.ed-code{margin:-6px 0 0;font-size:13.5px;color:var(--ink-2)}
 .meta h3{font-size:16px;font-weight:600;margin:2px 0 4px;line-height:1.3}
 .price{font-weight:800;font-size:17px}
 .price s{font-weight:500;color:var(--ink-2);font-size:14px;margin-left:8px;white-space:nowrap;display:inline-block}
@@ -375,7 +377,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <div class="bar">
       <div class="chips" id="chips" role="tablist" aria-label="Secciones"></div>
       <div class="filters">
-        <label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar vestido, jeans, negro, talla M…" autocomplete="off"></label>
+        <label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar vestido, negro, talla M o código VRG-…" autocomplete="off"></label>
         <select class="sel" id="sort" aria-label="Ordenar"><option value="new">Novedades</option><option value="az">Nombre A–Z</option></select>
       </div>
     </div>
@@ -487,6 +489,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     </div>
     <form class="form" id="fEdit">
       <h3 id="edTitle">Nuevo producto</h3>
+      <p class="ed-code" id="edCode"></p>
       <div class="fld"><label for="eName">Nombre</label><input id="eName" required maxlength="80" placeholder="Vestido midi satinado"></div>
       <div class="fld"><label for="eSec">Sección</label><select id="eSec"></select></div>
       <div class="row2">
@@ -549,6 +552,8 @@ var SECTIONS=[
 var PERF={id:'perfumes',n:'Perfumes',i:'🌸'};
 var SEC=SECTIONS.concat([PERF]).reduce(function(m,s){m[s.id]=s;return m},{});
 function isPerf(p){return !!p&&p.sec==='perfumes'}
+function codeOf(x){var p=x&&S.products.find(function(y){return y.id===x.id});return (p&&p.code)||(x&&x.code)||''}
+function ref(code,name){return code?code+' · '+name:name}
 var DEF_WA='18099409400';
 
 var S={products:[],settings:{},sec:'all',q:'',sort:'new',bag:store.get('vrg_bag',[]),snd:store.get('vrg_snd',true),key:store.get('vrg_key',null)};
@@ -592,7 +597,7 @@ function card(p){var s=SEC[p.sec]||{n:'Colección'};var tags='';
  '<div class="tags">'+tags+'</div>'+(p.hidden?'<div class="hidden-flag">OCULTO</div>':'')+
  '<button class="qa" data-add aria-label="Agregar '+esc(p.name)+' a la bolsa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>'+
  '<button class="edit" data-edit>✎ Editar</button></div>'+
- '<div class="meta"><div class="sc">'+esc(s.n)+'</div><h3>'+esc(p.name)+'</h3><div class="price">'+priceHTML(p)+'</div></div></article>'}
+ '<div class="meta"><div class="sc">'+esc(s.n)+(p.code?' · <span class="cd">'+esc(p.code)+'</span>':'')+'</div><h3>'+esc(p.name)+'</h3><div class="price">'+priceHTML(p)+'</div></div></article>'}
 function soon(s){return '<div class="soon"><div><div class="ic">'+s.i+'</div><b>'+esc(s.n)+'</b>Próximamente<br><button class="btn btn-r btn-s" data-new="'+s.id+'">+ Agregar aquí</button></div></div>'}
 
 function renderChips(){var list=clothes();var h='<button class="chip'+(S.sec==='all'?' on':'')+'" data-sec="all" role="tab">Todo <small>'+list.length+'</small></button>';
@@ -600,7 +605,7 @@ function renderChips(){var list=clothes();var h='<button class="chip'+(S.sec==='
  $('#chips').innerHTML=h}
 function renderGrid(){var q=norm(S.q),list=q&&S.sec==='all'?visible():clothes();
  if(S.sec!=='all')list=list.filter(function(p){return p.sec===S.sec});
- if(q)list=list.filter(function(p){return norm([p.name,p.desc,p.colors,p.sizes,(SEC[p.sec]||{}).n].join(' ')).indexOf(q)>-1});
+ if(q)list=list.filter(function(p){return norm([p.code,p.name,p.desc,p.colors,p.sizes,(SEC[p.sec]||{}).n].join(' ')).indexOf(q)>-1});
  list=list.slice().sort(function(a,b){if(S.sort==='az')return String(a.name).localeCompare(String(b.name),'es');return (b.t||0)-(a.t||0)});
  var h=list.map(card).join('');
  if(!list.length){
@@ -644,12 +649,12 @@ document.addEventListener('click',function(e){
 /* ---------- Detalle ---------- */
 var cur=null,curSize='';
 function openProduct(p){cur=p;curSize='';var s=SEC[p.sec]||{n:''};
- $('#pdImg').src=p.full||p.thumb||'';$('#pdImg').alt=p.name;$('#pdSec').textContent=s.n;$('#pdName').textContent=p.name;$('#pdPrice').innerHTML=priceHTML(p);
+ $('#pdImg').src=p.full||p.thumb||'';$('#pdImg').alt=p.name;$('#pdSec').textContent=s.n+(p.code?' · Ref. '+p.code:'');$('#pdName').textContent=p.name;$('#pdPrice').innerHTML=priceHTML(p);
  $('#pdDesc').textContent=p.desc||'';var sizes=(p.sizes||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
  var pf=isPerf(p);$('#pdSizesH').textContent=pf?'Presentación':'Talla';$('#pdColorsH').textContent=pf?'Notas':'Colores';
  $('#pdSizesW').hidden=!sizes.length;$('#pdSizes').innerHTML=sizes.map(function(z){return '<button class="sz" data-sz="'+esc(z)+'">'+esc(z)+'</button>'}).join('');
  $('#pdColorsW').hidden=!p.colors;$('#pdColors').textContent=p.colors||'';
- $('#pdAsk').href='https://wa.me/'+wa()+'?text='+encodeURIComponent('Hola, me interesa: '+p.name+' ('+s.n+'). ¿Está disponible?');
+ $('#pdAsk').href='https://wa.me/'+wa()+'?text='+encodeURIComponent('Hola, me interesa el producto '+ref(p.code,p.name)+' ('+s.n+'). ¿Está disponible?');
  open($('#mProd'))}
 $('#pdSizes').addEventListener('click',function(e){var b=e.target.closest('[data-sz]');if(!b)return;curSize=b.dataset.sz;$$('.sz',$('#pdSizes')).forEach(function(x){x.classList.toggle('on',x===b)})});
 $('#pdAdd').onclick=function(){if(!cur)return;if(!$('#pdSizesW').hidden&&!curSize){toast(isPerf(cur)?'Elige la presentación':'Elige tu talla');sfx.err();return}addToBag(cur,curSize);close(true)};
@@ -658,13 +663,13 @@ $('#pdZoom').addEventListener('click',function(e){var z=this,im=$('#pdImg'),r=z.
 /* ---------- Bolsa ---------- */
 function saveBag(){store.set('vrg_bag',S.bag)}
 function addToBag(p,size){var k=p.id+'|'+size,it=S.bag.find(function(x){return x.k===k});
- if(it)it.q++;else S.bag.push({k:k,id:p.id,name:p.name,size:size,perf:isPerf(p),img:p.thumb||'',q:1});
+ if(it)it.q++;else S.bag.push({k:k,id:p.id,code:p.code||'',name:p.name,size:size,perf:isPerf(p),img:p.thumb||'',q:1});
  saveBag();renderBag();sfx.add();toast('Agregado a tu bolsa: '+p.name);$$('[data-count]').forEach(function(b){b.parentNode.classList.remove('bump');void b.offsetWidth;b.parentNode.classList.add('bump')})}
 function renderBag(){var n=S.bag.reduce(function(a,b){return a+b.q},0);
  $$('[data-count]').forEach(function(b){b.textContent=n;b.classList.toggle('on',n>0)});
  $('#bagSend').disabled=!n;
  $('#bagList').innerHTML=n?S.bag.map(function(it,i){return '<div class="line">'+(it.img?'<img src="'+esc(it.img)+'" alt="">':'<div class="noimg"></div>')+
-  '<div><h4>'+esc(it.name)+'</h4><small>'+(it.size?(it.perf?'Presentación ':'Talla ')+esc(it.size):'Precio a consultar')+'</small>'+
+  '<div><h4>'+esc(it.name)+'</h4><small>'+(codeOf(it)?'<span class="cd">'+esc(codeOf(it))+'</span> · ':'')+(it.size?(it.perf?'Presentación ':'Talla ')+esc(it.size):'Precio a consultar')+'</small>'+
   '<div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Menos">−</button><span>'+it.q+'</span><button data-q="1" data-i="'+i+'" aria-label="Más">+</button></div></div>'+
   '<button class="rm" data-rm="'+i+'">Quitar</button></div>'}).join(''):'<div class="empty"><div style="font-size:40px">👜</div><p style="margin-top:8px">Tu bolsa está vacía.<br>Explora el catálogo y agrega lo que te guste.</p></div>'}
 $('#bagList').addEventListener('click',function(e){var b=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
@@ -672,7 +677,7 @@ $('#bagList').addEventListener('click',function(e){var b=e.target.closest('[data
  else if(r){S.bag.splice(+r.dataset.rm,1);sfx.close()}else return;saveBag();renderBag()});
 function openBag(){renderBag();open($('#bag'))}
 $('#bBag').onclick=openBag;$('#tBag').onclick=openBag;
-$('#bagSend').onclick=function(){var lines=S.bag.map(function(it){return '• '+it.name+(it.size?(it.perf?' ('+it.size+')':' (talla '+it.size+')'):'')+' x'+it.q});
+$('#bagSend').onclick=function(){var lines=S.bag.map(function(it){return '• '+ref(codeOf(it),it.name)+(it.size?(it.perf?' ('+it.size+')':' (talla '+it.size+')'):'')+' x'+it.q});
  var msg='Hola, me interesan estos productos de Vestuario RD Girls. ¿Me indicas precio y disponibilidad?\n\n'+lines.join('\n')+'\n\nMi nombre: ';
  window.open('https://wa.me/'+wa()+'?text='+encodeURIComponent(msg),'_blank','noopener');sfx.ok()};
 
@@ -757,6 +762,7 @@ function openEditor(p,sec,keepQ){if(!keepQ){Q=[];qTotal=0;qPos=0}E={p:p,src:null
  var t=(p&&p.tags)||['nuevo'];$('#tNew').checked=t.indexOf('nuevo')>-1;$('#tOff').checked=t.indexOf('oferta')>-1;$('#tTr').checked=t.indexOf('tendencia')>-1;$('#tHid').checked=!!(p&&p.hidden);
  $('#edFocusW').hidden=true;$('#edEnhW').hidden=true;$('#edFocus').value=50;$('#edQual').textContent='';
  var pv=$('#edPrev');pv.innerHTML=p&&(p.thumb||p.full)?'<img src="'+esc(p.full||p.thumb)+'" alt="">':'<span>Sin foto todavía.<br>Toma una con la cámara.</span>';
+ $('#edCode').innerHTML=p&&p.code?'Código <span class="cd">'+esc(p.code)+'</span>':'El código se asigna solo al publicar.';
  edKind();open($('#mEdit'))}
 var pvT;function preview(){if(!E.src)return;var pv=$('#edPrev');clearTimeout(pvT);pv.classList.add('busy');
  pvT=setTimeout(function(){var c=render(E.src,{ratio:.8,h:900,focus:$('#edFocus').value/100,enhance:$('#edEnh').checked,sharpen:.3});
@@ -771,7 +777,8 @@ function loadPhoto(f){$('#edPrev').classList.add('busy');
  .catch(function(e){$('#edPrev').classList.remove('busy');$('#edErr').textContent=e.message||'No se pudo leer la foto'})}
 $('#edFocus').oninput=preview;$('#edEnh').onchange=preview;
 
-function persist(){return api('/api/products',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({products:S.products,settings:S.settings})})}
+function persist(){return api('/api/products',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({products:S.products,settings:S.settings})}).then(function(j){
+ if(j&&Array.isArray(j.products))S.products=j.products;if(j&&j.settings)S.settings=j.settings;return j})}
 function cleanup(urls){urls=urls.filter(Boolean);if(urls.length)api('/api/upload',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({urls:urls})}).catch(function(){})}
 
 $('#fEdit').onsubmit=function(e){e.preventDefault();var btn=$('#edSave'),pg=$('#edProg');$('#edErr').textContent='';
@@ -785,8 +792,8 @@ $('#fEdit').onsubmit=function(e){e.preventDefault();var btn=$('#edSave'),pg=$('#
    return upload(v.full,'full').then(function(fu){setProg(pg,70);return upload(v.thumb,'thumb').then(function(tu){old=[p.full,p.thumb];p.full=fu;p.thumb=tu;p.w=v.w;p.h=v.h})})}):Promise.resolve();
  step.then(function(){setProg(pg,85);var i=S.products.findIndex(function(x){return x.id===p.id});if(i>-1)S.products[i]=p;else S.products.unshift(p);return persist()})
  .then(function(){setProg(pg,100);cleanup(old);sfx.ok();close(true);renderAll();
-   if(Q.length){qPos++;var nf=Q.shift();toast('Publicado: '+p.name+'. Sigue la foto '+qPos+' de '+qTotal);setTimeout(function(){openEditor(null,p.sec,true);setQTitle();loadPhoto(nf)},450)}
-   else{toast('Publicado: '+p.name);Q=[];qTotal=0}})
+   if(Q.length){qPos++;var nf=Q.shift();toast('Publicado: '+ref(codeOf(p),p.name)+'. Sigue la foto '+qPos+' de '+qTotal);setTimeout(function(){openEditor(null,p.sec,true);setQTitle();loadPhoto(nf)},450)}
+   else{toast('Publicado: '+ref(codeOf(p),p.name));Q=[];qTotal=0}})
  .catch(function(err){$('#edErr').textContent=err.message||'No se pudo publicar';sfx.err();load(true)})
  .then(function(){btn.disabled=false;btn.textContent='Guardar y publicar';setTimeout(function(){setProg(pg,null)},600)})};
 $('#edDel').onclick=function(){var p=E.p;if(!p)return;if(!confirm('¿Eliminar “'+p.name+'” de la tienda?'))return;

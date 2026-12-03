@@ -49,6 +49,9 @@ Sitio estático: no requiere servidor, base de datos ni proceso de compilación.
 Los códigos visibles usan el prefijo `VR-`. Corresponden uno a uno con el código del proveedor
 cambiando el prefijo (por ejemplo, `VR-11578` ↔ `CO-11578`).
 
+Toda consulta por WhatsApp incluye el código al inicio de cada línea, para identificar el artículo:
+`• VR-11578 · CONJUNTO 5PZ BODY+ENTERIZO… × 1`.
+
 ## Consideraciones técnicas
 
 - **Clave de la dueña.** Está escrita dentro de `index.html` (variable `OWNER_KEY`); cualquiera que vea

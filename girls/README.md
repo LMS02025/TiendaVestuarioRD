@@ -41,6 +41,16 @@ Cada foto se procesa en el propio celular antes de subirla: orientación correct
 con encuadre ajustable, corrección automática de luz, color y nitidez, y dos versiones
 (grande de hasta 1920 × 2400 px y miniatura de 720 × 900 px) en WebP.
 
+## Códigos de producto
+
+- Cada producto recibe un código automático al publicarse: **VRG-0001, VRG-0002…** para ropa y
+  **VRP-0001, VRP-0002…** para perfumes. La dueña no tiene que escribirlo.
+- El código aparece en la tarjeta, en la ficha, en la bolsa y en el editor, y se puede buscar en el catálogo.
+- Toda consulta por WhatsApp (de un producto o de la bolsa completa) incluye el código, por ejemplo
+  `• VRG-0003 · Vestido midi satinado (talla M) x1`.
+- El código no cambia aunque se edite el producto o se mueva de sección, y no se reutiliza si se elimina.
+- Los productos publicados antes de esta función se numeraron por orden de antigüedad.
+
 ## Perfumes (sección aparte)
 
 - Botón **Perfumes** en el menú superior, en la portada y en la barra inferior del celular: lleva a una
