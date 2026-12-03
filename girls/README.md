@@ -41,6 +41,15 @@ Cada foto se procesa en el propio celular antes de subirla: orientación correct
 con encuadre ajustable, corrección automática de luz, color y nitidez, y dos versiones
 (grande de hasta 1920 × 2400 px y miniatura de 720 × 900 px) en WebP.
 
+## Perfumes (sección aparte)
+
+- Botón **Perfumes** en el menú superior, en la portada y en la barra inferior del celular: lleva a una
+  sección propia, separada del catálogo de ropa (los perfumes no aparecen en los filtros de prendas).
+- Para cargar uno: barra de la dueña → **+ Agregar perfume** (o *+ Agregar aquí* dentro de la sección).
+  El editor cambia a **Presentación** (p. ej. `30 ml, 50 ml, 100 ml`) y **Notas / aroma** en lugar de tallas y colores.
+- Un producto se puede mover entre ropa y perfumes cambiando su **Sección** en el editor.
+- En la bolsa y en el mensaje de WhatsApp el perfume aparece con su presentación elegida.
+
 ## Precios y catálogo
 
 - La tienda **no publica precios**: cada prenda muestra *Consultar precio* y la bolsa envía por WhatsApp
