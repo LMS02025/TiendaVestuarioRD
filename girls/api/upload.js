@@ -3,7 +3,8 @@ import { isOwner, json, deny } from './_lib.js';
 
 const TYPES = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
 
-// POST /api/upload?kind=full|thumb — cuerpo binario de la imagen ya procesada en el celular.
+// POST /api/upload?kind=full|thumb|layer — cuerpo binario de la imagen ya procesada en el celular.
+// layer = silueta recortada de la modelo (PNG/WebP con transparencia) usada para el movimiento sutil.
 export async function POST(request) {
   if (!isOwner(request)) return deny();
   const type = (request.headers.get('content-type') || '').split(';')[0].trim();
@@ -12,7 +13,8 @@ export async function POST(request) {
   const buf = Buffer.from(await request.arrayBuffer());
   if (!buf.length) return json({ ok: false, error: 'Imagen vacía' }, 400);
   if (buf.length > 4_300_000) return json({ ok: false, error: 'Imagen demasiado pesada' }, 413);
-  const kind = new URL(request.url).searchParams.get('kind') === 'thumb' ? 'mini' : 'foto';
+  const k = new URL(request.url).searchParams.get('kind');
+  const kind = k === 'thumb' ? 'mini' : k === 'layer' ? 'capa' : 'foto';
   const blob = await put(`fotos/${kind}-${Date.now()}.${ext}`, buf, {
     access: 'public', addRandomSuffix: true, contentType: type, cacheControlMaxAge: 31536000,
   });

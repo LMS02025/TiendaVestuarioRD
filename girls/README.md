@@ -60,6 +60,20 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
 - Un producto se puede mover entre ropa y perfumes cambiando su **Sección** en el editor.
 - En la bolsa y en el mensaje de WhatsApp el perfume aparece con su presentación elegida.
 
+## Encuadre automático y movimiento de la modelo
+
+- Al elegir una foto (cámara, galería o compartida desde WhatsApp), el celular detecta a la modelo con
+  **MediaPipe Pose** (Google), que se descarga una sola vez desde `cdn.jsdelivr.net` y `storage.googleapis.com`
+  y funciona dentro del navegador: la foto no se envía a ningún servicio externo.
+- La foto se recorta en 4:5 centrada en la modelo (cabeza y pies con margen). La barra **Acercar a la modelo**
+  y **Encuadre vertical** permiten corregir. El acercamiento se limita para no bajar de 1000 px de alto.
+- Se genera además una **silueta transparente** de la modelo (`fotos/capa-*.webp`), con la que el catálogo y la
+  ficha muestran un movimiento sutil: balanceo y respiración de la modelo y un acercamiento lento de la cámara.
+  Solo se anima lo que está en pantalla y se respeta la opción del sistema de reducir movimiento.
+- Perfumes y fotos sin persona: sin silueta; solo el acercamiento lento.
+- **✨ Animar fotos** (barra de la dueña): procesa las fotos ya publicadas (encuadre + silueta). Hay que dejar la
+  página abierta hasta que termine; si se interrumpe, se vuelve a tocar y continúa con las pendientes.
+
 ## Precios y catálogo
 
 - La tienda **no publica precios**: cada prenda muestra *Consultar precio* y la bolsa envía por WhatsApp
