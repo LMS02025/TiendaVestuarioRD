@@ -157,8 +157,8 @@ select.sel{flex:none;max-width:46%;height:44px;border-radius:999px;border:1.5px 
 .mv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mv>.lay{transform-origin:var(--ox,50%) var(--oy,96%);animation:pres 6.5s ease-in-out var(--d2,0s) infinite paused;pointer-events:none}
 .live .mv,.live .mv>.lay{animation-play-state:running}
-.card:hover .pic .mv{scale:1.05}
-@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.05)}}
+.card:hover .pic .mv{scale:1.03}
+@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.03)}}
 @keyframes pres{0%,100%{transform:none}22%{transform:rotate(.32deg) scale(1.003,1.006)}48%{transform:translateX(.25%) rotate(.05deg) scale(1.002,1.008)}74%{transform:rotate(-.32deg) scale(1.003,1.005)}}
 .tags{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .tg{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:var(--card);color:var(--ink)}
@@ -739,8 +739,8 @@ function animateExisting(){if(animBusy)return;var todo=S.products.filter(functio
  function setP(id,f){var k=S.products.findIndex(function(x){return x.id===id});if(k>-1)Object.assign(S.products[k],f)}
  function one(p){return fetch(p.full,{mode:'cors',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('foto');return r.blob()}).then(function(bl){return createImageBitmap(bl)}).then(function(bmp){
    return detectPerson(bmp).then(function(det){if(!det){setP(p.id,{anim:{v:1}});return}
-    var sw=bmp.width,sh=bmp.height,c=autoCrop(det,sw,sh,.8),L=cropLimits(sw,sh,.8),re=c.h<L.maxH*.9,f={};
-    if(!re)c={x:(sw-L.maxH*.8)/2,y:(sh-L.maxH)/2,w:L.maxH*.8,h:L.maxH};
+    var sw=bmp.width,sh=bmp.height,c=autoCrop(det,sw,sh,.8),L=cropLimits(sw,sh,.8),re=c.h<L.fitH*.9,f={};
+    if(!re)c={x:(sw-L.fitH*.8)/2,y:(sh-L.fitH)/2,w:L.fitH*.8,h:L.fitH};
     var full=re?render(bmp,{crop:c,h:2400}):null,th=re?thumbOf(full,.8):render(bmp,{crop:c,h:900});
     var up=re?toBlob(full,.88).then(function(fb){return upload(fb,'full')}).then(function(fu){f.full=fu;f.w=full.width;f.h=full.height;return toBlob(th,.84)}).then(function(tb){return upload(tb,'thumb')}).then(function(tu){f.thumb=tu;old.push(p.full,p.thumb)}):Promise.resolve();
     return up.then(function(){return makeLayer(th,det,c,sw,sh)}).then(function(Lr){return (Lr.blob?upload(Lr.blob,'layer'):Promise.resolve(null)).then(function(lu){
@@ -764,8 +764,14 @@ function render(src,opt){var ratio=opt.ratio||0.8,sw=src.width,sh=src.height,cw,
  else{if(sw/sh>ratio){ch=sh;cw=sh*ratio}else{cw=sw;ch=sw/ratio}var fy=(opt.focus==null?0.5:opt.focus);sx=(sw-cw)/2;sy=(sh-ch)*fy}
  var H=Math.min(opt.h,Math.round(ch)),W=Math.round(H*ratio);
  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d',{willReadFrequently:true});
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,sx,sy,cw,ch,0,0,W,H);
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ if(sx<-.5||sy<-.5||sx+cw>sw+.5||sy+ch>sh+.5){var t=document.createElement('canvas');t.width=24;t.height=30;var tx=t.getContext('2d');tx.imageSmoothingQuality='high';
+  var k=Math.max(24/sw,30/sh);tx.drawImage(src,(24-sw*k)/2,(30-sh*k)/2,sw*k,sh*k);x.drawImage(t,0,0,W,H);x.fillStyle='rgba(250,245,239,.12)';x.fillRect(0,0,W,H)}
+ drawRegion(x,src,sw,sh,{x:sx,y:sy,w:cw,h:ch},W,H);
  if(opt.enhance)enhance(x,W,H,opt.sharpen);return c}
+/* Dibuja la parte de la foto que cae dentro del recorte (el recorte puede salir de la foto: ahí queda el fondo difuminado) */
+function drawRegion(x,src,sw,sh,c,W,H){var x0=Math.max(0,c.x),y0=Math.max(0,c.y),x1=Math.min(sw,c.x+c.w),y1=Math.min(sh,c.y+c.h);if(x1<=x0||y1<=y0)return;
+ x.drawImage(src,x0,y0,x1-x0,y1-y0,(x0-c.x)*W/c.w,(y0-c.y)*H/c.h,(x1-x0)*W/c.w,(y1-y0)*H/c.h)}
 function enhance(x,W,H,sharp){var img=x.getImageData(0,0,W,H),d=img.data,n=d.length,hist=new Uint32Array(256),cnt=0,sum=0,i;
  for(i=0;i<n;i+=16){var l=(d[i]*54+d[i+1]*183+d[i+2]*19)>>8;hist[l]++;cnt++;sum+=l}
  var lo=0,hi=255,acc=0;for(i=0;i<256;i++){acc+=hist[i];if(acc>cnt*.006){lo=i;break}}acc=0;for(i=255;i>=0;i--){acc+=hist[i];if(acc>cnt*.006){hi=i;break}}
@@ -815,11 +821,12 @@ function detectWith(pl,src){return (function(){var sw=src.width,sh=src.height,k=
  var feet=avg([29,30,31,32])||avg([27,28])||{x:(box.x0+box.x1)/2,y:box.y1};
  var sho=avg([11,12])||{x:(box.x0+box.x1)/2,y:box.y0+(box.y1-box.y0)*.2};
  return {box:box,mask:{d:md,w:mw,h:mh},feet:{x:feet.x,y:Math.max(feet.y,box.y1-.01)},chest:{x:sho.x,y:sho.y+.05},area:tot/(mw*mh)}})()}
-function cropLimits(sw,sh,ratio){var maxH=Math.min(sh,sw/ratio);return {maxH:maxH,minH:Math.min(maxH,Math.max(maxH*.42,1000))}}
+function cropLimits(sw,sh,ratio){var fitH=Math.min(sh,sw/ratio);return {fitH:fitH,maxH:sh,minH:Math.min(fitH,Math.max(fitH*.42,1000))}}
+function cropX(cx,cw,sw){return clamp(cx-cw/2,Math.min(0,sw-cw),Math.max(0,sw-cw))}
 function autoCrop(det,sw,sh,ratio){var L=cropLimits(sw,sh,ratio),b=det.box,bx0=b.x0*sw,bx1=b.x1*sw,by0=b.y0*sh,by1=b.y1*sh,bw=bx1-bx0,bh=by1-by0;
  var need=Math.max(bh*1.12,bw*1.3/ratio),ch=Math.min(L.maxH,Math.max(L.minH,need)),cw=ch*ratio,cx=(bx0+bx1)/2;
  var y=need>ch?by0-bh*.04:(by0+by1)/2-ch/2;
- return {x:clamp(cx-cw/2,0,sw-cw),y:clamp(y,0,sh-ch),w:cw,h:ch,cx:cx}}
+ return {x:cropX(cx,cw,sw),y:clamp(y,0,sh-ch),w:cw,h:ch,cx:cx}}
 /* Silueta de la modelo con transparencia, del mismo tamaño que la miniatura, y puntos de giro para la animación */
 function makeLayer(th,det,crop,sw,sh){var W=th.width,H=th.height,m=det.mask;
  var inX=function(v){return (v*sw-crop.x)/crop.w},inY=function(v){return (v*sh-crop.y)/crop.h};
@@ -830,7 +837,7 @@ function makeLayer(th,det,crop,sw,sh){var W=th.width,H=th.height,m=det.mask;
  for(var i=0,n=m.w*m.h;i<n;i++){var a=(m.d[i]-.4)/.3;id.data[i*4+3]=a<0?0:a>1?255:a*255}
  mx.putImageData(id,0,0);
  var L=document.createElement('canvas');L.width=W;L.height=H;var lx=L.getContext('2d');lx.imageSmoothingEnabled=true;lx.imageSmoothingQuality='high';
- lx.drawImage(mc,crop.x/sw*m.w,crop.y/sh*m.h,crop.w/sw*m.w,crop.h/sh*m.h,0,0,W,H);lx.globalCompositeOperation='source-in';lx.drawImage(th,0,0);
+ drawRegion(lx,mc,m.w,m.h,{x:crop.x/sw*m.w,y:crop.y/sh*m.h,w:crop.w/sw*m.w,h:crop.h/sh*m.h},W,H);lx.globalCompositeOperation='source-in';lx.drawImage(th,0,0);
  return new Promise(function(res){L.toBlob(function(b){if(b&&b.type==='image/webp')return res(b);L.toBlob(res,'image/png')},'image/webp',.82)}).then(function(b){
   return {blob:b&&b.size<1500000?b:null,anim:anim}})}
 function upload(blob,kind){return api('/api/upload?kind='+kind,{method:'POST',headers:{'content-type':blob.type},body:blob}).then(function(j){return j.url})}
@@ -862,7 +869,7 @@ function setQTitle(){if(qTotal>1){$('#edTitle').textContent=(E.p?'Editar product
 function startQueue(fs,sec,inEditor){Q=fs.slice(1);qTotal=fs.length;qPos=1;if(!inEditor)openEditor(null,sec,true);setQTitle();loadPhoto(fs[0])}
 $$('[data-photo]').forEach(function(inp){inp.onchange=function(){var fs=Array.prototype.slice.call(inp.files||[]);inp.value='';if(!fs.length)return;startQueue(fs,$('#eSec').value,true)}});
 function cropFromUI(){var s=E.src,sw=s.width,sh=s.height,L=cropLimits(sw,sh,.8),ch=L.maxH-(L.maxH-L.minH)*$('#edZoom').value/100,cw=ch*.8,cx=E.cx==null?sw/2:E.cx;
- return {x:clamp(cx-cw/2,0,sw-cw),y:(sh-ch)*$('#edFocus').value/100,w:cw,h:ch}}
+ return {x:cropX(cx,cw,sw),y:(sh-ch)*$('#edFocus').value/100,w:cw,h:ch}}
 function uiFromCrop(c){var sw=E.src.width,sh=E.src.height,L=cropLimits(sw,sh,.8);$('#edZoom').value=L.maxH-L.minH>1?Math.round((L.maxH-c.h)/(L.maxH-L.minH)*100):0;$('#edFocus').value=sh-c.h>1?Math.round(c.y/(sh-c.h)*100):50}
 function runDetect(b){var st=$('#edDet');if($('#eSec').value==='perfumes'){st.textContent='';return Promise.resolve()}
  st.textContent='Buscando a la modelo para encuadrarla…';
@@ -873,7 +880,7 @@ function runDetect(b){var st=$('#edDet');if($('#eSec').value==='perfumes'){st.te
 function loadPhoto(f){$('#edPrev').classList.add('busy');
  return loadBitmap(f).then(function(b){E.src=b;E.dirty=true;E.det=null;E.cx=null;$('#edFocus').value=50;$('#edZoom').value=0;$('#edFocusW').hidden=false;$('#edEnhW').hidden=false;
   var L=cropLimits(b.width,b.height,.8);$('#edZoomW').hidden=!(L.maxH-L.minH>1);E.detP=runDetect(b);
-  var outH=Math.min(2400,Math.round(Math.min(b.height,b.width/.8)));$('#edQual').textContent='Foto original '+b.width+'×'+b.height+' px → publicada en '+Math.round(outH*.8)+'×'+outH+' px';preview()})
+  var outH=Math.min(2400,b.height);$('#edQual').textContent='Foto original '+b.width+'×'+b.height+' px → publicada en '+Math.round(outH*.8)+'×'+outH+' px';preview()})
  .catch(function(e){$('#edPrev').classList.remove('busy');$('#edErr').textContent=e.message||'No se pudo leer la foto'})}
 $('#edFocus').oninput=preview;$('#edZoom').oninput=preview;$('#edEnh').onchange=preview;
 

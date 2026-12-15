@@ -65,7 +65,8 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
 - Al elegir una foto (cámara, galería o compartida desde WhatsApp), el celular detecta a la modelo con
   **MediaPipe Pose** (Google), que se descarga una sola vez desde `cdn.jsdelivr.net` y `storage.googleapis.com`
   y funciona dentro del navegador: la foto no se envía a ningún servicio externo.
-- La foto se recorta en 4:5 centrada en la modelo (cabeza y pies con margen). La barra **Acercar a la modelo**
+- La foto se recorta en 4:5 centrada en la modelo (cabeza y pies con margen). Si la modelo no cabe en 4:5
+  (fotos muy altas, típicas de WhatsApp), no se corta: se muestra completa con los costados de fondo difuminado. La barra **Acercar a la modelo**
   y **Encuadre vertical** permiten corregir. El acercamiento se limita para no bajar de 1000 px de alto.
 - Se genera además una **silueta transparente** de la modelo (`fotos/capa-*.webp`), con la que el catálogo y la
   ficha muestran un movimiento sutil: balanceo y respiración de la modelo y un acercamiento lento de la cámara.
