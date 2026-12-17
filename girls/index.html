@@ -98,8 +98,6 @@ h1 em{font-style:italic;color:var(--rose)}
 .stage:hover .frame{transform:rotate(0) scale(1.01)}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame video{object-position:50% 18%}
-.snd-v{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(33,26,30,.82);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:var(--sh);transition:background .2s}
-.snd-v:hover{background:var(--rose)}
 .frame .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(160deg,#fbeee9,#efd2cb 55%,#e7c09a);color:#5a3540}
 .frame .ph svg{width:46%;opacity:.9}
 .frame .ph p{font-family:var(--f-d);font-style:italic;font-size:22px;margin-top:6px}
@@ -374,7 +372,6 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
       <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
       <div class="frame" id="heroFrame"><img id="heroImg" src="img/presentadora.jpg" alt="Presentadora de Vestuario RD Girls" decoding="async" fetchpriority="high">
         <video id="heroVid" playsinline preload="auto" poster="img/presentadora.jpg" aria-label="Video: presentadora de Vestuario RD Girls"><source id="heroSrc" src="video/presentadora.mp4" type="video/mp4"></video></div>
-      <button class="snd-v" id="heroSnd" type="button" aria-pressed="false">🔇 Activar sonido</button>
       <div class="tagf t1" aria-hidden="true"><i>✦</i><span id="tag1">Nueva colección</span></div>
       <div class="tagf t2" aria-hidden="true"><i>❀</i><span>Pedidos por WhatsApp</span></div>
     </div>
@@ -923,28 +920,20 @@ $$('[data-hero]').forEach(function(inp){inp.onchange=function(){var f=inp.files&
  .catch(function(e){$('#stPrev').classList.remove('busy');$('#stErr').textContent=e.message})}});
 $('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHTML='<span>Se mostrará el video de la presentadora</span>'};
 /* ---------- Video de la presentadora en la portada ----------
-   Se reproduce UNA vez al llegar, con sonido. Si el navegador no permite sonido sin un toque previo (regla de
-   Chrome/Safari), arranca en silencio y al primer toque en la página vuelve al inicio con sonido.
-   Se pausa fuera de pantalla. Con "reducir movimiento" o ahorro de datos espera al botón. Una foto de portada lo reemplaza. */
-var HV=$('#heroVid'),HB=$('#heroSnd'),heroOn=false,heroSeen=true,heroStarted=false,heroDone=false,heroNeedsSound=false;
-var calm=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
-function heroLbl(){var t;if(heroDone)t='↺ Ver de nuevo';else if(!heroStarted&&HV.paused)t='▶ Ver presentación';else if(HV.muted)t='🔇 Activar sonido';else t='🔊 Silenciar';
- HB.textContent=t;HB.setAttribute('aria-pressed',(!HV.muted&&!HV.paused)?'true':'false')}
-function heroPlay(withSound){HV.muted=!withSound;var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){if(withSound){heroNeedsSound=true;HV.muted=true;var p2=HV.play();if(p2&&p2.catch)p2.catch(function(){})}});heroStarted=true}
-function heroStart(){if(!heroOn||heroStarted||calm||!heroSeen)return;heroPlay(true)}
-function heroRestart(){heroDone=false;heroNeedsSound=false;HV.currentTime=0;heroPlay(true)}
-function heroMode(photo){heroOn=!photo;HV.hidden=!heroOn;HB.hidden=!heroOn;$('#heroImg').src=photo||'img/presentadora.jpg';if(heroOn)heroStart();else HV.pause();heroLbl()}
-$('#heroSrc').addEventListener('error',function(){heroOn=false;HV.hidden=true;HB.hidden=true});
-HB.onclick=function(){if(heroDone||!heroStarted||HV.paused)heroRestart();else if(HV.muted){heroNeedsSound=false;HV.muted=false;if(HV.currentTime>1.5)HV.currentTime=0}else HV.muted=true;heroLbl()};
-/* primer toque/tecla en cualquier parte: si el video quedó en silencio por la regla del navegador, se reinicia con sonido */
-function heroGesture(e){if(e.target&&e.target.closest&&e.target.closest('#heroSnd'))return;
- if(heroNeedsSound&&heroOn&&!heroDone){heroNeedsSound=false;HV.muted=false;if(HV.currentTime>1.5)HV.currentTime=0;if(HV.paused&&heroSeen){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}heroLbl()}}
+   Saludo inicial: se reproduce UNA vez al llegar, siempre con sonido y sin botones. Si el navegador no permite
+   sonido sin un toque previo (regla de Chrome/Safari), arranca en silencio y al primer toque en la página vuelve
+   al inicio con sonido. Se pausa fuera de pantalla. Una foto de portada de la dueña lo reemplaza. */
+var HV=$('#heroVid'),heroOn=false,heroSeen=true,heroStarted=false,heroDone=false,heroNeedsSound=false;
+function heroPlay(){HV.muted=false;var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){heroNeedsSound=true;HV.muted=true;var p2=HV.play();if(p2&&p2.catch)p2.catch(function(){})});heroStarted=true}
+function heroStart(){if(!heroOn||heroStarted||!heroSeen)return;heroPlay()}
+function heroMode(photo){heroOn=!photo;HV.hidden=!heroOn;$('#heroImg').src=photo||'img/presentadora.jpg';if(heroOn)heroStart();else HV.pause()}
+$('#heroSrc').addEventListener('error',function(){heroOn=false;HV.hidden=true});
+function heroGesture(){if(!heroNeedsSound||!heroOn)return;heroNeedsSound=false;heroDone=false;HV.muted=false;HV.currentTime=0;
+ if(heroSeen){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}
 ['pointerdown','keydown','touchend'].forEach(function(ev){document.addEventListener(ev,heroGesture,true)});
-HV.addEventListener('ended',function(){heroDone=true;heroLbl()});
-['play','pause','volumechange'].forEach(function(ev){HV.addEventListener(ev,heroLbl)});
+HV.addEventListener('ended',function(){heroDone=true});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroSeen=es[0].isIntersecting;
  if(!heroSeen){if(!HV.paused)HV.pause()}else if(heroOn&&!heroDone){if(!heroStarted)heroStart();else if(HV.paused){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}},{threshold:.15}).observe(HV);
-heroLbl();
 $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stProg'),st=Object.assign({},S.settings),old=[];
  delete st.season;delete st.offer;delete st.trends;
  st.wa=$('#sWa').value.replace(/\D/g,'')||DEF_WA;b.disabled=true;b.textContent='Publicando…';setProg(pg,10);
