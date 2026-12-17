@@ -97,7 +97,7 @@ h1 em{font-style:italic;color:var(--rose)}
 .frame{position:absolute;inset:8% 10% 6% 12%;border-radius:220px 220px 24px 24px;overflow:hidden;box-shadow:var(--sh-l);background:var(--sand);transform:rotate(-2deg);transition:transform .8s var(--ease)}
 .stage:hover .frame{transform:rotate(0) scale(1.01)}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame video{object-position:50% 18%}
+.frame video{object-position:50% 18%;cursor:pointer}
 .frame .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(160deg,#fbeee9,#efd2cb 55%,#e7c09a);color:#5a3540}
 .frame .ph svg{width:46%;opacity:.9}
 .frame .ph p{font-family:var(--f-d);font-style:italic;font-size:22px;margin-top:6px}
@@ -932,6 +932,9 @@ function heroGesture(){if(!heroNeedsSound||!heroOn)return;heroNeedsSound=false;h
  if(heroSeen){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}
 ['pointerdown','keydown','touchend'].forEach(function(ev){document.addEventListener(ev,heroGesture,true)});
 HV.addEventListener('ended',function(){heroDone=true});
+/* tocar a la modelo repite el saludo desde el inicio, con sonido */
+HV.title='Toca para escuchar el saludo de nuevo';
+HV.addEventListener('click',function(){if(!heroOn)return;heroNeedsSound=false;heroDone=false;heroStarted=true;HV.muted=false;HV.currentTime=0;var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroSeen=es[0].isIntersecting;
  if(!heroSeen){if(!HV.paused)HV.pause()}else if(heroOn&&!heroDone){if(!heroStarted)heroStart();else if(HV.paused){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}},{threshold:.15}).observe(HV);
 $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stProg'),st=Object.assign({},S.settings),old=[];

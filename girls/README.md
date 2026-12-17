@@ -67,6 +67,7 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
 - Saludo inicial: se reproduce **una sola vez y siempre con sonido** al llegar, sin botones ni bucle.
   Si el navegador bloquea el sonido automático (Chrome/Safari lo exigen hasta que la persona toca la página),
   arranca en silencio y al **primer toque** en cualquier parte vuelve al inicio con sonido. Se pausa fuera de pantalla.
+- **Tocar a la modelo** repite el saludo desde el inicio, con sonido.
 - Si la dueña sube una foto en **Portada**, la foto reemplaza al video; **Quitar foto (volver al video)** lo restaura.
 - Para cambiar el video: reemplazar `video/presentadora.mp4` (vertical, H.264, `-movflags +faststart`) y el póster.
 
