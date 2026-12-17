@@ -64,8 +64,10 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
 
 - `video/presentadora.mp4` (recorte vertical 600×720 de un video de 10 s generado con Gemini, ~0,9 MB) y su
   primer cuadro `img/presentadora.jpg`.
-- Se reproduce en bucle **sin sonido** y solo mientras la portada está en pantalla; el botón **Activar sonido**
-  lo reinicia con audio. Con "reducir movimiento" o ahorro de datos no arranca solo (botón **Ver presentación**).
+- Se reproduce **una sola vez, con sonido**, al llegar a la página (sin bucle; al terminar queda **↺ Ver de nuevo**).
+  Si el navegador bloquea el sonido automático (Chrome/Safari lo exigen hasta que la persona toca la página),
+  arranca en silencio y al **primer toque** en cualquier parte vuelve al inicio con sonido. Se pausa fuera de
+  pantalla. Con "reducir movimiento" o ahorro de datos no arranca solo (botón **Ver presentación**).
 - Si la dueña sube una foto en **Portada**, la foto reemplaza al video; **Quitar foto (volver al video)** lo restaura.
 - Para cambiar el video: reemplazar `video/presentadora.mp4` (vertical, H.264, `-movflags +faststart`) y el póster.
 
