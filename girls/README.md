@@ -60,6 +60,15 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
 - Un producto se puede mover entre ropa y perfumes cambiando su **Sección** en el editor.
 - En la bolsa y en el mensaje de WhatsApp el perfume aparece con su presentación elegida.
 
+## Video de la presentadora (portada)
+
+- `video/presentadora.mp4` (recorte vertical 600×720 de un video de 10 s generado con Gemini, ~0,9 MB) y su
+  primer cuadro `img/presentadora.jpg`.
+- Se reproduce en bucle **sin sonido** y solo mientras la portada está en pantalla; el botón **Activar sonido**
+  lo reinicia con audio. Con "reducir movimiento" o ahorro de datos no arranca solo (botón **Ver presentación**).
+- Si la dueña sube una foto en **Portada**, la foto reemplaza al video; **Quitar foto (volver al video)** lo restaura.
+- Para cambiar el video: reemplazar `video/presentadora.mp4` (vertical, H.264, `-movflags +faststart`) y el póster.
+
 ## Encuadre automático y movimiento de la modelo
 
 - Al elegir una foto (cámara, galería o compartida desde WhatsApp), el celular detecta a la modelo con

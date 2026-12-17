@@ -96,7 +96,10 @@ h1 em{font-style:italic;color:var(--rose)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4%,-3%) scale(1.04)}66%{transform:translate(-3%,3%) scale(.97)}}
 .frame{position:absolute;inset:8% 10% 6% 12%;border-radius:220px 220px 24px 24px;overflow:hidden;box-shadow:var(--sh-l);background:var(--sand);transform:rotate(-2deg);transition:transform .8s var(--ease)}
 .stage:hover .frame{transform:rotate(0) scale(1.01)}
-.frame img{width:100%;height:100%;object-fit:cover}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{object-position:50% 18%}
+.snd-v{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(33,26,30,.82);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:var(--sh);transition:background .2s}
+.snd-v:hover{background:var(--rose)}
 .frame .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(160deg,#fbeee9,#efd2cb 55%,#e7c09a);color:#5a3540}
 .frame .ph svg{width:46%;opacity:.9}
 .frame .ph p{font-family:var(--f-d);font-style:italic;font-size:22px;margin-top:6px}
@@ -290,7 +293,8 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
   :root{--tab:calc(66px + env(safe-area-inset-bottom))}
   .nav,.hide-m{display:none}
   .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:26px;gap:20px}
-  .stage{max-width:300px}
+  .stage{max-width:250px;order:-1;margin-bottom:-6px}
+  .stage .tagf{display:none}
   .season{grid-template-columns:1fr;padding:30px 22px}
   .steps{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
@@ -366,11 +370,13 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
         <div><b>RD</b>San Cristóbal</div>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-      <div class="frame" id="heroFrame"><img id="heroImg" src="img/portada.webp" alt="Interior de la tienda Vestuario RD Girls" decoding="async" fetchpriority="high"></div>
-      <div class="tagf t1"><i>✦</i><span id="tag1">Nueva colección</span></div>
-      <div class="tagf t2"><i>❀</i><span>Pedidos por WhatsApp</span></div>
+    <div class="stage">
+      <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
+      <div class="frame" id="heroFrame"><img id="heroImg" src="img/presentadora.jpg" alt="Presentadora de Vestuario RD Girls" decoding="async" fetchpriority="high">
+        <video id="heroVid" muted loop playsinline preload="metadata" poster="img/presentadora.jpg" aria-label="Video: presentadora de Vestuario RD Girls"><source id="heroSrc" src="video/presentadora.mp4" type="video/mp4"></video></div>
+      <button class="snd-v" id="heroSnd" type="button" aria-pressed="false">🔇 Activar sonido</button>
+      <div class="tagf t1" aria-hidden="true"><i>✦</i><span id="tag1">Nueva colección</span></div>
+      <div class="tagf t2" aria-hidden="true"><i>❀</i><span>Pedidos por WhatsApp</span></div>
     </div>
   </div>
 </section>
@@ -533,7 +539,7 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
         <label class="btn btn-p">Cámara<input type="file" accept="image/*" capture="environment" hidden data-hero></label>
         <label class="btn btn-g">Galería<input type="file" accept="image/*" hidden data-hero></label>
       </div>
-      <button class="btn btn-g btn-s" type="button" id="stNoHero">Quitar foto de portada</button>
+      <button class="btn btn-g btn-s" type="button" id="stNoHero">Quitar foto (volver al video)</button>
     </div>
     <form class="form" id="fSet">
       <h3>Portada</h3>
@@ -636,7 +642,7 @@ function renderPerf(){var list=visible().filter(isPerf).sort(function(a,b){retur
 function renderSettings(){var st=S.settings;
  var m=['Visita tu tienda y viste a tu gusto','Nueva colección','Vestidos','Blusas','Jeans','Conjuntos','Calzado','Accesorios','Perfumes','Pedidos por WhatsApp','San Cristóbal · RD'];
  var once=m.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');$('#marq').innerHTML=once+once;
- $('#heroImg').src=st.hero||'img/portada.webp';
+ heroMode(st.hero);
  $('#waLink').href='https://wa.me/'+wa();
  var n=clothes().filter(function(p){return !p.hidden}).length;$('#stN').textContent=n;$('#stS').textContent=SECTIONS.length+1}
 function renderAll(){renderChips();renderGrid();renderPerf();renderSettings();renderBag()}
@@ -915,7 +921,20 @@ function openSettings(){var st=S.settings;HS={src:null,remove:false};$('#stErr')
 $$('[data-hero]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;$('#stPrev').classList.add('busy');
  loadBitmap(f).then(function(b){HS.src=b;HS.remove=false;var c=render(b,{ratio:.8,h:900,enhance:true,sharpen:.3});c.toBlob(function(bl){$('#stPrev').innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="">';$('#stPrev').classList.remove('busy')},'image/jpeg',.85)})
  .catch(function(e){$('#stPrev').classList.remove('busy');$('#stErr').textContent=e.message})}});
-$('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHTML='<span>Sin foto de portada</span>'};
+$('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHTML='<span>Se mostrará el video de la presentadora</span>'};
+/* ---------- Video de la presentadora en la portada ----------
+   Se reproduce sin sonido y en bucle solo mientras la portada está en pantalla. Con "reducir movimiento"
+   o ahorro de datos no arranca solo: el botón lo inicia con sonido. Una foto de portada de la dueña lo reemplaza. */
+var HV=$('#heroVid'),HB=$('#heroSnd'),heroOn=false,heroSeen=true;
+var calm=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
+function heroLbl(){var on=!HV.muted&&!HV.paused;HB.textContent=on?'🔊 Silenciar':(HV.paused&&calm?'▶ Ver presentación':'🔇 Activar sonido');HB.setAttribute('aria-pressed',on?'true':'false')}
+function heroTry(){if(heroOn&&heroSeen&&!(calm&&HV.muted)){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}
+function heroMode(photo){heroOn=!photo;HV.hidden=!heroOn;HB.hidden=!heroOn;$('#heroImg').src=photo||'img/presentadora.jpg';if(heroOn)heroTry();else HV.pause()}
+$('#heroSrc').addEventListener('error',function(){heroOn=false;HV.hidden=true;HB.hidden=true});
+HB.onclick=function(){if(HV.muted||HV.paused){HV.muted=false;if(HV.paused)HV.currentTime=0;var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}else HV.muted=true;heroLbl()};
+['play','pause','volumechange'].forEach(function(ev){HV.addEventListener(ev,heroLbl)});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroSeen=es[0].isIntersecting;if(heroSeen)heroTry();else HV.pause()},{threshold:.15}).observe(HV);
+heroLbl();
 $('#fSet').onsubmit=function(e){e.preventDefault();var b=$('#stSave'),pg=$('#stProg'),st=Object.assign({},S.settings),old=[];
  delete st.season;delete st.offer;delete st.trends;
  st.wa=$('#sWa').value.replace(/\D/g,'')||DEF_WA;b.disabled=true;b.textContent='Publicando…';setProg(pg,10);
