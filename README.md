@@ -11,7 +11,7 @@ Sitio estático: no requiere servidor, base de datos ni proceso de compilación.
 
 | Archivo / carpeta | Función                                                                 |
 |-------------------|-------------------------------------------------------------------------|
-| `index.html`      | La tienda completa: estilos, catálogo (528 artículos), música y carrito |
+| `index.html`      | La tienda completa: estilos, catálogo (528 artículos) y carrito |
 | `img/v0…v8.webp`  | Fotos del catálogo agrupadas en 9 láminas (64 fotos de 300 × 300 px c/u) |
 | `.nojekyll`       | Indica a GitHub Pages que publique los archivos tal cual                 |
 | `README.md`       | Este documento                                                           |
@@ -32,7 +32,7 @@ Sitio estático: no requiere servidor, base de datos ni proceso de compilación.
 - Cada artículo muestra su nombre y código. **No se publican precios** ni la palabra *precio*: la consulta se hace con el
   **círculo +** (agrega al carrito) y, en la vista rápida, con el círculo de **chat** (WhatsApp). La dueña indica el valor por WhatsApp.
 - Carrito que envía por WhatsApp la consulta de precio y disponibilidad (sin envíos ni pasarela de pago).
-- Música de fondo: una bachata suave sintetizada; efectos de sonido opcionales.
+- Sin música de fondo (retirada a pedido de la dueña); solo efectos de sonido opcionales (botón **Sonido**).
 - Recorrido guiado por todas las secciones.
 - Modo claro y oscuro automático; diseño adaptado a celular.
 
@@ -64,6 +64,5 @@ Toda consulta por WhatsApp incluye el código al inicio de cada línea, para ide
   impresa en los empaques de algunos productos sigue visible; para ocultarla, reemplazar esas fotos
   por fotos propias desde el modo dueña.
 - **Carrito y preferencias.** Se guardan solo en el navegador de cada clienta (`localStorage`).
-- **Música.** Por política de los navegadores, comienza después del primer toque en la página.
 - **Siguiente etapa.** Para que la dueña actualice el catálogo en línea sin volver a subir archivos,
   el paso natural es conectar la tienda a una base de datos como Supabase.

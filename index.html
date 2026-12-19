@@ -506,7 +506,6 @@ function heroHTML(){
  '<h1>Vestuario RD<em>Kids</em></h1><div class="rule"></div><p class="tag">Visita tu tienda y viste a tus hijos a tu gusto.</p>'+
  '<p>Colección Vestuario RD: '+P.length+' artículos en '+CATS.length+' secciones — ropa de bebé, mantas, alimentación, coches y más.</p>'+
  '<div class="ctas"><button data-qd="g">Niñas</button><button class="ol" data-qd="b">Niños</button></div>'+
- '<button class="musicpill" id="musicPill" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicTxt">Escuchar bachata suave</span></button>'+
  '<div class="contact"><span>Pedidos por WhatsApp</span><b id="waNum">'+WAT+'</b><button data-copy>Copiar</button><a href="'+waLink('Hola, quiero hacer un pedido en Vestuario RD Kids.')+'" target="_blank" rel="noopener">Escribir</a></div></div>'+
  '<div class="windows" id="windows">'+ARCH.map(function(a){return '<button class="arch'+(a.mid?' mid':'')+'" data-arch="'+a.k+'" aria-label="Ver '+a.name+', '+a.sub+'"><span class="beam"></span><span class="plinth"></span>'+
   a.items.map(function(it,j){var p=BY[it[0]];return '<span class="piece photo'+(j===0?' on':'')+'"><img src="'+it[1]+'" alt="'+(p?esc(p.name):'')+'" draggable="false"></span>'}).join('')+'<span class="lbl"><b>'+a.name+'</b>'+a.sub+'</span></button>'}).join('')+
@@ -522,7 +521,6 @@ function shell(){
  '<button class="logo" data-go="inicio" aria-label="Ir al inicio"><span class="mark"><svg viewBox="0 0 100 100"><g fill="#fff">'+SH.onesie+'</g></svg></span><span class="txt"><b>Vestuario RD</b><small>KIDS · 0 A 15 AÑOS</small></span></button>'+
  '<label class="search">'+I.search+'<input id="q" type="search" placeholder="Buscar body, biberón, manta o código VR-…" aria-label="Buscar productos"></label>'+
  '<button class="iconbtn tourbtn hide-sm" id="tourBtn" title="Recorrer la tienda">'+I.play+'<span class="lbl">Recorrer</span></button>'+
- '<button class="iconbtn" id="musicBtn" aria-pressed="false" title="Música" aria-label="Bachata suave">'+I.note+'<span class="lbl">Música</span></button>'+
  '<button class="iconbtn hide-sm" id="soundBtn" aria-pressed="true" title="Efectos de sonido">'+I.sound+'<span class="lbl">Sonido</span></button>'+
  '<button class="iconbtn ownerbtn" id="ownerBtn" aria-pressed="false" title="Acceso privado" aria-label="Acceso privado">'+I.lock+'</button>'+
  '<button class="iconbtn" id="cartBtn" title="Carrito">'+I.cart+'<span class="lbl">Carrito</span><span class="count" id="cartCount" hidden>0</span></button>'+
@@ -597,7 +595,7 @@ document.addEventListener('wheel',function(e){var tr=e.target.closest&&e.target.
 setInterval(function(){if(MUS.on||paused||document.hidden)return;rotateArch(vtk++)},1600);
 setInterval(function(){if(MUS.on||document.hidden)return;rotateTracks()},5200);
 
-/* Música: bachata suave sintetizada (requinto, segunda, bajo, bongó y güira) */
+/* Motor de música sintetizada (desactivado: no se inicia en ningún caso) */
 var MUS={on:false,master:null,timer:null,next:0,step:0,noise:null,song:0,songStart:0};
 var SONGS=[
  {name:'Bachata suave',bpm:124,prog:[[57,60,64,45],[57,62,65,50],[56,59,64,52],[57,60,64,45],[53,57,60,41],[55,59,62,43],[56,59,64,52],[57,60,64,45]],arp:[[12,13,14,13,24,14,13,14],[14,13,12,13,14,24,14,13]],bass:[0,7,12,7]}];
@@ -626,9 +624,7 @@ function startMusic(){var c=ctxA();if(!c||MUS.on)return;MUS.master=c.createGain(
 function stopMusic(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);var c=AC,m=MUS.master;try{m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(m.gain.value,c.currentTime);m.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+.6);setTimeout(function(){try{m.disconnect()}catch(e){}},800)}catch(e){}musicUI()}
 function musicUI(){document.body.classList.toggle('music',MUS.on);$('#musicBtn').setAttribute('aria-pressed',String(MUS.on));$('#musicPill').setAttribute('aria-pressed',String(MUS.on));$('#musicTxt').textContent=MUS.on?'Bachata suave · Pausar':'Escuchar bachata suave'}
 function toggleMusic(){if(MUS.on){stopMusic();try{localStorage.setItem('vrd-music','0')}catch(e){}}else{startMusic();try{localStorage.setItem('vrd-music','1')}catch(e){}}}
-document.addEventListener('pointerdown',function first(e){document.removeEventListener('pointerdown',first,true);
- if(e.target.closest&&e.target.closest('#musicBtn,#musicPill'))return;var pref=null;try{pref=localStorage.getItem('vrd-music')}catch(x){}
- if(pref!=='0'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startMusic()},true);
+/* Música de fondo desactivada a pedido de la dueña: no hay botón ni inicio automático. */
 
 /* ---------- Paralaje del fondo ---------- */
 (function(){var par=$('#par');if(!par||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var mx=0,my=0,raf=0;
@@ -807,7 +803,6 @@ document.addEventListener('submit',function(ev){if(ev.target.id!=='ckForm')retur
 $('#cartBtn').onclick=openCart;$('#cartBtn2').onclick=openCart;
 $('#tourBtn').onclick=function(){tour.on?endTour():startTour()};$('#tourBtn2').onclick=function(){tour.on?endTour():startTour()};
 $('#tourStop').onclick=function(){endTour()};
-$('#musicBtn').onclick=toggleMusic;$('#musicPill').onclick=toggleMusic;
 $('#soundBtn').onclick=function(){S.sound=!S.sound;try{localStorage.setItem('vrd-sound',S.sound?'1':'0')}catch(e){}this.innerHTML=(S.sound?I.sound:I.mute)+'<span class="lbl">Sonido</span>';this.setAttribute('aria-pressed',String(S.sound));if(S.sound)sfx('pop')};
 if(!S.sound){$('#soundBtn').innerHTML=I.mute+'<span class="lbl">Sonido</span>';$('#soundBtn').setAttribute('aria-pressed','false')}
 $('#ownerBtn').onclick=function(){if(S.admin){setAdmin(false);toast('Saliste del modo edición.');return}$('#pw').value='';$('#pwErr').textContent='';openPanel('#owner')};
