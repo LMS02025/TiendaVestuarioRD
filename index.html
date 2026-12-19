@@ -224,7 +224,15 @@ body.touring .wa{display:none}
 .price b{font:500 16px var(--f-mono);font-variant-numeric:tabular-nums}
 .price b.off{color:var(--sale)}
 .price s{font:500 12px var(--f-mono);color:var(--muted)}
-.actions{display:flex;gap:6px}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+/* Consulta solo con símbolo: círculo + en la tarjeta y círculos + / chat en la vista rápida */
+.add.rnd{flex:none;width:44px;height:44px;border-radius:50%;padding:0;gap:0}
+.add.rnd svg{width:22px;height:22px}
+.qvacts{display:flex;gap:12px;align-items:center}
+.rndb{width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s;text-decoration:none}
+.rndb:hover{filter:brightness(1.15)}.rndb:active{transform:scale(.94)}
+.rndb.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.rndb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .add{flex:1;border:0;background:var(--ink);color:var(--bg);border-radius:10px;height:38px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,transform .1s}
 .add:hover{background:var(--dc,var(--girl));color:#fff}
 .add:active{transform:scale(.96)}
@@ -554,8 +562,7 @@ function card(p){var e=eff(p);
  return '<article class="card" style="--c:'+p.color+';--dc:var(--'+(p.d==='b'?'boy':'girl')+')" data-id="'+p.id+'">'+
  '<button class="tile" data-open="'+p.id+'" aria-label="Ver '+esc(nm(p))+'">'+visual(p)+'<span class="badges"><span></span><span>'+(S.admin&&e.img?'<span class="badge photo">Foto propia</span>':'')+'</span></span></button>'+
  '<div class="info"><p class="meta">'+CATS[p.cat].name+' · <span class="mono">'+esc(p.code)+'</span></p><h4 class="pname">'+esc(nm(p))+'</h4>'+
- '<div class="price">'+(e.now!=null?'<b>'+money(e.now)+'</b>':'<b class="ask">Consultar precio</b>')+'</div>'+
- '<div class="actions"><button class="add" data-add="'+p.id+'" aria-label="Agregar '+esc(nm(p))+' al carrito">'+I.plus+'Agregar</button><button class="edit" data-edit="'+p.id+'" aria-label="Editar foto y nombre de '+esc(nm(p))+'">'+I.pen+'</button></div></div></article>'}
+ '<div class="actions"><button class="add rnd" data-add="'+p.id+'" aria-label="Consultar '+esc(nm(p))+' (agregar al carrito)" title="Consultar">'+I.plus+'</button><button class="edit" data-edit="'+p.id+'" aria-label="Editar foto y nombre de '+esc(nm(p))+'">'+I.pen+'</button></div></div></article>'}
 function render(){
  var out='';
  if(S.q){var res=P.filter(match);
@@ -661,7 +668,7 @@ function renderCart(){var body=$('#cartBody'),foot=$('#cartFoot');
  body.innerHTML=S.cart.map(function(l,i){var p=BY[l.id],e=eff(p);if(e.now!=null)sub+=e.now*l.q;else ask+=l.q;
   return '<div class="line"><div class="th" style="--c:'+p.color+'">'+visual(p)+'</div><div style="min-width:0"><p>'+esc(nm(p))+'</p><small>'+CATS[p.cat].name+' · <span class="mono">'+esc(p.code)+'</span></small><div class="qty"><button data-q="'+i+'" data-dq="-1" aria-label="Quitar uno">−</button><span class="mono">'+l.q+'</span><button data-q="'+i+'" data-dq="1" aria-label="Agregar uno">+</button></div></div></div>'}).join('');
  var html='<p class="note">Te confirmamos precio y disponibilidad de cada artículo por WhatsApp.</p>';
- if(!ckMode)html+='<button class="btn" id="ckBtn">Consultar precio y disponibilidad</button>';
+ if(!ckMode)html+='<button class="btn" id="ckBtn">Consultar disponibilidad</button>';
  else html+='<form class="form" id="ckForm"><label for="nm">Nombre de la mamá o tutor<input id="nm" required autocomplete="name"></label><label for="tel">Teléfono o WhatsApp<input id="tel" required inputmode="tel" placeholder="809-555-0123"></label><button class="btn" type="submit">Enviar consulta por WhatsApp</button></form>';
  foot.innerHTML=html;
 }
@@ -677,9 +684,8 @@ var tt=null;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add(
 function quick(id){var p=BY[id],e=eff(p);
  $('#quick').innerHTML='<button class="iconbtn close" data-close aria-label="Cerrar">✕</button><div class="qv"><div class="tile" style="--c:'+p.color+'">'+visual(p)+'</div><div class="body"><span class="eyebrow" style="color:var(--brass)">'+CATS[p.cat].name+' · Vestuario RD Kids</span><h2 class="pname">'+esc(nm(p))+'</h2>'+
  '<p class="meta mono">Ref. '+esc(p.code)+'</p>'+
- '<div class="price">'+(e.now!=null?'<b style="font-size:22px">'+money(e.now)+'</b>':'<b class="ask" style="font-size:18px">Consultar precio</b>')+'</div>'+
- '<button class="btn" id="qvAdd">Agregar al carrito</button>'+
- '<a class="btn ghost" style="display:grid;place-items:center;text-decoration:none" href="'+esc(waLink('Hola, quiero información del artículo '+p.code+' · '+nm(p)+'. ¿Está disponible?'))+'" target="_blank" rel="noopener">Consultar por WhatsApp</a>'+
+ '<div class="qvacts"><button class="rndb" id="qvAdd" aria-label="Consultar: agregar al carrito" title="Consultar">'+I.plus+'</button>'+
+ '<a class="rndb ghost" href="'+esc(waLink('Hola, quiero información del artículo '+p.code+' · '+nm(p)+'. ¿Está disponible?'))+'" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" title="WhatsApp">'+I.chat+'</a></div>'+
  (S.admin?'<button class="btn sun" id="qvEdit">Cambiar foto y nombre</button>':'')+'</div></div>';
  openPanel('#quick');sfx('pop');
  $('#qvAdd').onclick=function(){burstAt(null,$('#qvAdd'));addToCart(id,null,$('#quick .tile'));closePanel()};

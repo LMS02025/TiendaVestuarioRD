@@ -165,8 +165,7 @@ select.sel{flex:none;max-width:46%;height:44px;border-radius:999px;border:1.5px 
 .tg{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:var(--card);color:var(--ink)}
 .tg.of{background:var(--rose);color:#fff}.tg.tr{background:var(--ink);color:var(--cream)}
 .qa{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:var(--sh);transform:translateY(8px);opacity:0;transition:all .3s var(--ease)}
-.card:hover .qa,.qa:focus-visible{opacity:1;transform:none}
-@media (hover:none){.qa{opacity:1;transform:none}}
+.qa{opacity:1;transform:none}
 .qa svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2}
 .qa:active{transform:scale(.88)}
 .edit{position:absolute;left:10px;bottom:10px;height:36px;padding:0 12px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:13px;display:none;align-items:center;gap:6px;box-shadow:var(--sh)}
@@ -241,6 +240,10 @@ footer li{list-style:none;margin:6px 0}
 .pd .info{padding:44px 36px;display:flex;flex-direction:column;gap:16px}
 .pd h3{font-family:var(--f-d);font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-.02em}
 .pd .price{font-size:24px}
+.rbtn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--cream);box-shadow:var(--sh);transition:transform .25s var(--ease),background .2s;text-decoration:none}
+.rbtn:hover{transform:translateY(-2px)}.rbtn:active{transform:scale(.92)}
+.rbtn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.rbtn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pd .desc{color:var(--ink-2)}
 .opt h5{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
@@ -458,13 +461,12 @@ body.owner .ownerbar{transform:translate(-50%,0);opacity:1;visibility:visible;po
     <div class="info">
       <span class="eyebrow" id="pdSec"></span>
       <h3 id="pdName"></h3>
-      <div class="price" id="pdPrice"></div>
       <p class="desc" id="pdDesc"></p>
       <div class="opt" id="pdSizesW"><h5 id="pdSizesH">Talla</h5><div class="sizes" id="pdSizes"></div></div>
       <div class="opt" id="pdColorsW"><h5 id="pdColorsH">Colores</h5><p id="pdColors"></p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
-        <button class="btn btn-p" id="pdAdd"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Agregar a la bolsa</button>
-        <a class="btn btn-g" id="pdAsk" target="_blank" rel="noopener">Consultar</a>
+        <button class="rbtn" id="pdAdd" aria-label="Consultar: agregar a la bolsa" title="Consultar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <a class="rbtn ghost" id="pdAsk" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg></a>
       </div>
     </div>
   </div>
@@ -591,7 +593,6 @@ var wa=function(){return String(S.settings.wa||DEF_WA).replace(/\D/g,'')};
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
 function visible(){return S.products.filter(function(p){return !p.hidden||document.body.classList.contains('owner')})}
 function clothes(){return visible().filter(function(p){return !isPerf(p)})}
-function priceHTML(p){return '<span class="ask">Consultar precio</span>'}
 
 /* ---------- Paneles ---------- */
 var openEl=null;
@@ -616,7 +617,7 @@ function card(p){var s=SEC[p.sec]||{n:'Colección'};var tags='';
  '<div class="tags">'+tags+'</div>'+(p.hidden?'<div class="hidden-flag">OCULTO</div>':'')+
  '<button class="qa" data-add aria-label="Agregar '+esc(p.name)+' a la bolsa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>'+
  '<button class="edit" data-edit>✎ Editar</button></div>'+
- '<div class="meta"><div class="sc">'+esc(s.n)+(p.code?' · <span class="cd">'+esc(p.code)+'</span>':'')+'</div><h3>'+esc(p.name)+'</h3><div class="price">'+priceHTML(p)+'</div></div></article>'}
+ '<div class="meta"><div class="sc">'+esc(s.n)+(p.code?' · <span class="cd">'+esc(p.code)+'</span>':'')+'</div><h3>'+esc(p.name)+'</h3></div></article>'}
 function soon(s){return '<div class="soon"><div><div class="ic">'+s.i+'</div><b>'+esc(s.n)+'</b>Próximamente<br><button class="btn btn-r btn-s" data-new="'+s.id+'">+ Agregar aquí</button></div></div>'}
 
 function renderChips(){var list=clothes();var h='<button class="chip'+(S.sec==='all'?' on':'')+'" data-sec="all" role="tab">Todo <small>'+list.length+'</small></button>';
@@ -670,7 +671,7 @@ document.addEventListener('click',function(e){
 /* ---------- Detalle ---------- */
 var cur=null,curSize='';
 function openProduct(p){cur=p;curSize='';var s=SEC[p.sec]||{n:''};
- $('#pdZoom').classList.remove('z');$('#pdZoom').innerHTML=media(p,true);$('#pdSec').textContent=s.n+(p.code?' · Ref. '+p.code:'');$('#pdName').textContent=p.name;$('#pdPrice').innerHTML=priceHTML(p);
+ $('#pdZoom').classList.remove('z');$('#pdZoom').innerHTML=media(p,true);$('#pdSec').textContent=s.n+(p.code?' · Ref. '+p.code:'');$('#pdName').textContent=p.name;
  $('#pdDesc').textContent=p.desc||'';var sizes=(p.sizes||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
  var pf=isPerf(p);$('#pdSizesH').textContent=pf?'Presentación':'Talla';$('#pdColorsH').textContent=pf?'Notas':'Colores';
  $('#pdSizesW').hidden=!sizes.length;$('#pdSizes').innerHTML=sizes.map(function(z){return '<button class="sz" data-sz="'+esc(z)+'">'+esc(z)+'</button>'}).join('');

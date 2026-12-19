@@ -29,7 +29,8 @@ Sitio estático: no requiere servidor, base de datos ni proceso de compilación.
 - Foto de la tienda como fondo permanente, con movimiento suave; paneles y menús de vidrio transparente.
 - Vitrina de portada con tres ventanas (Niñas, Bebé, Niños), cada una con 5 productos reales que rotan.
 - Catálogo de 528 artículos en 17 secciones, con filtro por sección, por niña / niño y búsqueda por nombre o código `VR-`.
-- Cada artículo muestra su nombre y código. **No se publican precios**: la dueña los indica por WhatsApp según su criterio.
+- Cada artículo muestra su nombre y código. **No se publican precios** ni la palabra *precio*: la consulta se hace con el
+  **círculo +** (agrega al carrito) y, en la vista rápida, con el círculo de **chat** (WhatsApp). La dueña indica el valor por WhatsApp.
 - Carrito que envía por WhatsApp la consulta de precio y disponibilidad (sin envíos ni pasarela de pago).
 - Música de fondo: una bachata suave sintetizada; efectos de sonido opcionales.
 - Recorrido guiado por todas las secciones.
