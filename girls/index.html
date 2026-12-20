@@ -329,6 +329,70 @@ body.owner .wafab{display:none}
   .toast{bottom:calc(var(--tab) + 70px)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card,.reveal{opacity:1;transform:none}}
+
+/* =====================================================================
+   PROTOTIPO · Paleta Caribe (República Dominicana)
+   Azul marino y turquesa como base; acentos cálidos y vibrantes: coral/rosa intenso, amarillo sol,
+   rojo y verde tropical. Colores saturados, brillantes y luminosos.
+   ===================================================================== */
+:root{
+  --ink:#0C2C4E; --ink-2:#3F5F7E; --line:#CFE6F1; --cream:#F3FBFF; --card:#ffffff; --sand:#E0F6F8;
+  --rose:#F0457A; --rose-d:#D22C62; --blush:#FFE0EA; --gold:#FFB400; --sage:#14A86B;
+  --sea:#0A5FA8; --turq:#10B5C6; --sun:#FFC72C; --red:#E63946;
+  --sh:0 12px 30px -12px rgba(10,70,130,.32); --sh-l:0 30px 60px -20px rgba(10,70,130,.40);
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#EAF6FF;--ink-2:#A8C6DE;--line:#1C4062;--cream:#06192D;--card:#0C2743;--sand:#0F3150;--blush:#3B1A2B;--rose:#FF6B97;--rose-d:#FF8DB0}
+  body:after{background:linear-gradient(180deg,rgba(6,25,45,.62) 0,rgba(6,25,45,.80) 45%,rgba(6,25,45,.9) 100%)!important}
+}
+body:after{background:radial-gradient(120% 70% at 0% 0%,rgba(16,181,198,.26),transparent 55%),radial-gradient(70% 60% at 100% 25%,rgba(255,199,44,.22),transparent 60%),radial-gradient(80% 60% at 85% 100%,rgba(240,69,122,.18),transparent 60%),linear-gradient(180deg,rgba(243,251,255,.66) 0,rgba(243,251,255,.80) 45%,rgba(243,251,255,.88) 100%)}
+.top{border-bottom:0}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--sea),var(--turq) 25%,var(--sun) 50%,var(--rose) 75%,var(--sage))}
+.logo em{background:linear-gradient(90deg,var(--rose),#FF8A3D 55%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--turq)}
+h1 em,h2 em{color:var(--rose)}
+.rot{color:var(--sea)}
+.btn-p{background:var(--sea);color:#fff}
+.btn-p:hover{background:#08508E}
+.btn-g{border-color:var(--sea);color:var(--sea)}
+.btn-g:hover{background:var(--sea);color:#fff}
+.btn-r{background:var(--rose)}
+.b1{background:radial-gradient(circle at 30% 30%,#7FE7EE,var(--turq) 70%)}
+.b2{background:radial-gradient(circle at 40% 40%,#FFE27A,var(--sun) 72%)}
+.b3{background:radial-gradient(circle at 40% 40%,#FF9DB8,var(--rose) 75%)}
+.frame{border:5px solid #fff;box-shadow:0 30px 60px -22px rgba(10,95,168,.55)}
+.marq{background:linear-gradient(90deg,var(--sea),#0B7FB8 50%,var(--turq))}
+.marq span:nth-child(even){color:var(--sun)}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip.on small{color:var(--sun)}
+.chip:hover{border-color:var(--turq)}
+.search input:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--turq)}
+.tg{background:var(--sun);color:#3A2A00}
+.tg.of{background:var(--rose);color:#fff}
+.tg.tr{background:var(--turq);color:#fff}
+.qa{background:var(--rose);box-shadow:0 10px 22px -8px rgba(240,69,122,.7)}
+.qa svg{stroke:#fff}
+.meta .sc{color:var(--sea)}
+.cd{color:var(--rose)!important}
+.rbtn{background:var(--rose);color:#fff}
+.rbtn.ghost{background:#fff;color:var(--sage);border-color:var(--sage)}
+.sz.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.step{border-top:5px solid var(--turq)}
+.step:nth-child(1){border-top-color:var(--rose)}.step:nth-child(2){border-top-color:var(--sun)}
+.step .n{background:var(--sand);color:var(--sea)}
+.step:nth-child(1) .n{background:var(--blush);color:var(--rose-d)}
+.step:nth-child(2) .n{background:#FFF3CC;color:#9A6A00}
+footer{background:linear-gradient(160deg,#0A4A82 0%,#0C2C4E 70%)}
+footer .logo{color:#fff}
+footer h4{color:var(--sun)}
+footer p,footer a{color:#BFD9EE}
+footer a:hover{color:#fff}
+.legal{border-top-color:rgba(255,255,255,.15);color:#8FB3D1}
+.tabbar .on{color:var(--rose)}
+.ownerbar{background:var(--sea)}
+.badge{background:var(--rose)}
+.d-h h3,.form h3{color:var(--sea)}
+.snd-v,.toast{background:var(--sea)}
 </style>
 </head>
 <body>
@@ -435,7 +499,7 @@ body.owner .wafab{display:none}
     </div>
     <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#perfumes">Perfumes</a></li><li><a href="https://tienda-vestuario-rd.vercel.app" rel="noopener">Vestuario RD Kids</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><p>San Cristóbal, República Dominicana</p></li><li><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp +1 (809) 940-9400</a></li></ul></div>
-    <div class="legal"><span>© <span id="yr"></span> Vestuario RD Girls</span><span>Precio y disponibilidad por WhatsApp</span></div>
+    <div class="legal"><span>© <span id="yr"></span> Vestuario RD Girls</span><span>Consultas y disponibilidad por WhatsApp</span></div>
   </div>
 </footer>
 
