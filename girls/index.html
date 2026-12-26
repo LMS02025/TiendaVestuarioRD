@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vestuario RD Girls · Visita tu tienda y viste a tu gusto</title>
 <meta name="description" content="Moda para mujer en San Cristóbal, República Dominicana. Catálogo por secciones y consultas por WhatsApp.">
-<meta name="theme-color" content="#211a1e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8475d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' fill='%23faf5ef' text-anchor='middle' font-style='italic'%3EG%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C2C4E">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,6 +384,10 @@ h1 em,h2 em{color:var(--rose)}
 .step:nth-child(2) .n{background:#FFF3CC;color:#9A6A00}
 footer{background:linear-gradient(160deg,#0A4A82 0%,#0C2C4E 70%)}
 footer .logo{color:#fff}
+/* Logo VRD (marca) junto al nombre */
+.logo .mark{align-self:center;width:36px;height:36px;border-radius:10px;margin-right:6px;box-shadow:0 6px 14px -6px rgba(219,0,54,.6);flex:none}
+footer .logo .mark{width:46px;height:46px;border-radius:12px}
+@media (max-width:420px){.logo .mark{width:32px;height:32px}.top .logo{font-size:20px}}
 footer h4{color:var(--sun)}
 footer p,footer a{color:#BFD9EE}
 footer a:hover{color:#fff}
@@ -399,7 +403,7 @@ footer a:hover{color:#fff}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Vestuario RD Girls, inicio">Vestuario RD <em>Girls</em></a>
+    <a class="logo" href="#inicio" aria-label="Vestuario RD Girls, inicio"><img class="mark" src="img/logo-vrd.png" alt="" width="36" height="36">Vestuario RD <em>Girls</em></a>
     <nav class="nav" aria-label="Menú principal">
       <a href="#catalogo" data-snd>Catálogo</a>
       <a href="#perfumes" data-snd>Perfumes</a>
@@ -494,7 +498,7 @@ footer a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <div>
-      <div class="logo">Vestuario RD <em>Girls</em></div>
+      <div class="logo"><img class="mark" src="img/logo-vrd.png" alt="" width="46" height="46">Vestuario RD <em>Girls</em></div>
       <p style="margin-top:12px;max-width:26em">Visita tu tienda y viste a tu gusto. Moda para mujer en San Cristóbal, República Dominicana.</p>
     </div>
     <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#perfumes">Perfumes</a></li><li><a href="https://tienda-vestuario-rd.vercel.app" rel="noopener">Vestuario RD Kids</a></li></ul></div>
@@ -785,7 +789,7 @@ if(io){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.
 
 /* ---------- Datos ---------- */
 function load(fresh){return fetch('/api/products'+(fresh?'?t='+Date.now():''),{cache:fresh?'no-store':'default'}).then(function(r){return r.json()}).then(function(d){
- S.products=Array.isArray(d.products)?d.products:[];S.settings=d.settings||{};renderAll()}).catch(function(){S.products=[];renderAll()})}
+ S.products=Array.isArray(d.products)?d.products:[];S.settings=d.settings||{};S.loaded=true;renderAll()}).catch(function(){S.products=[];S.loaded=true;renderAll()})}
 
 /* ---------- Modo dueña ---------- */
 function api(path,opt){opt=opt||{};opt.headers=Object.assign({'x-owner-key':S.key||''},opt.headers||{});
@@ -1002,7 +1006,8 @@ $('#stNoHero').onclick=function(){HS={src:null,remove:true};$('#stPrev').innerHT
 var HV=$('#heroVid'),heroOn=false,heroSeen=true,heroStarted=false,heroDone=false,heroNeedsSound=false;
 function heroPlay(){HV.muted=false;var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){heroNeedsSound=true;HV.muted=true;var p2=HV.play();if(p2&&p2.catch)p2.catch(function(){})});heroStarted=true}
 function heroStart(){if(!heroOn||heroStarted||!heroSeen)return;heroPlay()}
-function heroMode(photo){heroOn=!photo;HV.hidden=!heroOn;$('#heroImg').src=photo||'img/presentadora.jpg';if(heroOn)heroStart();else HV.pause()}
+function heroMode(photo){var hi=$('#heroImg');if(!S.loaded){HV.hidden=true;hi.style.visibility='hidden';return}hi.style.visibility='';
+ heroOn=!photo;HV.hidden=!heroOn;hi.src=photo||'img/presentadora.jpg';if(heroOn)heroStart();else HV.pause()}
 $('#heroSrc').addEventListener('error',function(){heroOn=false;HV.hidden=true});
 function heroGesture(){if(!heroNeedsSound||!heroOn)return;heroNeedsSound=false;heroDone=false;HV.muted=false;HV.currentTime=0;
  if(heroSeen){var pr=HV.play();if(pr&&pr.catch)pr.catch(function(){})}}

@@ -69,6 +69,12 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
   arranca en silencio y al **primer toque** en cualquier parte vuelve al inicio con sonido. Se pausa fuera de pantalla.
 - **Tocar a la modelo** repite el saludo desde el inicio, con sonido.
 - Si la dueña sube una foto en **Portada**, la foto reemplaza al video; **Quitar foto (volver al video)** lo restaura.
+  La portada espera a cargar la configuración guardada antes de mostrar video o foto (sin parpadeo).
+
+## Logo VRD
+
+- `img/logo-vrd.png` junto al nombre en el menú y el pie de página; íconos de la app (`img/icono-180/192/512.png`)
+  y `img/favicon-64.png` hechos con el logo VRD (blanco sobre rojo #DB0036, con gancho).
 - Para cambiar el video: reemplazar `video/presentadora.mp4` (vertical, H.264, `-movflags +faststart`) y el póster.
 
 ## Encuadre automático y movimiento de la modelo
