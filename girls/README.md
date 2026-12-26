@@ -98,7 +98,7 @@ con encuadre ajustable, corrección automática de luz, color y nitidez, y dos v
   (la agrega a la bolsa); en la ficha hay un círculo **+** y un círculo de **chat** (WhatsApp). La bolsa envía por
   WhatsApp la lista de prendas para que la dueña responda con el valor.
 - No hay secciones de ofertas ni tendencias: desde la portada se va directo al catálogo. Las etiquetas
-  **Oferta**, **Nuevo** y **Tendencia** siguen disponibles como distintivo en cada prenda.
+  **Nuevo** y **Tendencia** siguen disponibles como distintivo en cada prenda (sin "Oferta": es un catálogo de consultas).
 
 ## Configuración en Vercel
 

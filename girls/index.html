@@ -589,7 +589,6 @@ footer a:hover{color:#fff}
       <div class="fld"><label for="eDesc">Descripción (opcional)</label><textarea id="eDesc" maxlength="400" placeholder="Tela, corte, ocasión…"></textarea></div>
       <div class="checks">
         <label class="ck"><input type="checkbox" id="tNew">Nuevo</label>
-        <label class="ck"><input type="checkbox" id="tOff">Oferta</label>
         <label class="ck"><input type="checkbox" id="tTr">Tendencia</label>
         <label class="ck"><input type="checkbox" id="tHid">Ocultar</label>
       </div>
@@ -687,7 +686,6 @@ function media(p,big){var a=p.anim||{},src=big?(p.full||p.thumb):p.thumb;if(!src
  return '<div class="mv" style="'+st+'"><img class="base"'+(big?' id="pdImg"':' loading="lazy"')+' decoding="async" src="'+esc(src)+'" alt="'+esc(p.name)+'">'+
   (a.l?'<img class="lay" loading="lazy" decoding="async" src="'+esc(a.l)+'" alt="" aria-hidden="true">':'')+'</div>'}
 function card(p){var s=SEC[p.sec]||{n:'Colección'};var tags='';
- if(p.tags&&p.tags.indexOf('oferta')>-1)tags+='<span class="tg of">Oferta</span>';
  if(p.tags&&p.tags.indexOf('nuevo')>-1)tags+='<span class="tg">Nuevo</span>';
  if(p.tags&&p.tags.indexOf('tendencia')>-1)tags+='<span class="tg tr">Tendencia</span>';
  return '<article class="card" data-id="'+p.id+'"><div class="pic" data-open>'+media(p,false)+
@@ -939,7 +937,7 @@ function openEditor(p,sec,keepQ){if(!keepQ){Q=[];qTotal=0;qPos=0}E={p:p,src:null
  $('#edTitle').textContent=p?'Editar producto':'Nuevo producto';$('#edDel').hidden=!p;
  $('#eName').value=p?p.name:'';$('#eSec').value=p?p.sec:(sec||'vestidos');
  $('#eSizes').value=p?p.sizes||'':($('#eSec').value==='perfumes'?'':'S, M, L');$('#eColors').value=p?p.colors||'':'';$('#eDesc').value=p?p.desc||'':'';
- var t=(p&&p.tags)||['nuevo'];$('#tNew').checked=t.indexOf('nuevo')>-1;$('#tOff').checked=t.indexOf('oferta')>-1;$('#tTr').checked=t.indexOf('tendencia')>-1;$('#tHid').checked=!!(p&&p.hidden);
+ var t=(p&&p.tags)||['nuevo'];$('#tNew').checked=t.indexOf('nuevo')>-1;$('#tTr').checked=t.indexOf('tendencia')>-1;$('#tHid').checked=!!(p&&p.hidden);
  $('#edFocusW').hidden=true;$('#edZoomW').hidden=true;$('#edEnhW').hidden=true;$('#edFocus').value=50;$('#edZoom').value=0;$('#edQual').textContent='';$('#edDet').textContent='';
  var pv=$('#edPrev');pv.innerHTML=p&&(p.thumb||p.full)?'<img src="'+esc(p.full||p.thumb)+'" alt="">':'<span>Sin foto todavía.<br>Toma una con la cámara.</span>';
  $('#edCode').innerHTML=p&&p.code?'Código <span class="cd">'+esc(p.code)+'</span>':'El código se asigna solo al publicar.';
@@ -975,7 +973,7 @@ $('#fEdit').onsubmit=function(e){e.preventDefault();var btn=$('#edSave'),pg=$('#
  var p=E.p?Object.assign({},E.p):{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()};
  p.name=$('#eName').value.trim();delete p.price;delete p.old;p.sec=$('#eSec').value;
  p.sizes=$('#eSizes').value.trim();p.colors=$('#eColors').value.trim();p.desc=$('#eDesc').value.trim();
- p.tags=[$('#tNew').checked&&'nuevo',$('#tOff').checked&&'oferta',$('#tTr').checked&&'tendencia'].filter(Boolean);p.hidden=$('#tHid').checked;
+ p.tags=[$('#tNew').checked&&'nuevo',$('#tTr').checked&&'tendencia'].filter(Boolean);p.hidden=$('#tHid').checked;
  if(!E.dirty&&!p.full){$('#edErr').textContent='Agrega una foto con la cámara o desde la galería.';sfx.err();return}
  btn.disabled=true;btn.textContent='Publicando…';setProg(pg,8);var old=[];
  var step=E.dirty?Promise.resolve(E.detP).then(function(){return makeVersions(E.src,{ratio:.8,crop:cropFromUI(),det:isPerf(p)?null:E.det,enhance:$('#edEnh').checked})}).then(function(v){setProg(pg,30);
